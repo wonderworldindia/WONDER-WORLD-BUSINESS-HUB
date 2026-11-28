@@ -1102,6 +1102,38 @@ textarea {
   transform: translateY(-1px);
 }
 
+.food-media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: calc(var(--radius-md) - 4px);
+  background: linear-gradient(145deg, #20362d, #101a16);
+  border: 1px solid var(--line);
+}
+
+.food-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 220ms var(--ease), opacity 180ms var(--ease);
+}
+
+.foodcard:hover .food-media img {
+  transform: scale(1.025);
+}
+
+.food-media.img-fallback img {
+  opacity: 0;
+}
+
+@media (max-width: 520px) {
+  .food-media {
+    aspect-ratio: 16 / 10;
+  }
+}
+
 .foodcard .category {
   font-size: 12px;
   font-weight: 600;
