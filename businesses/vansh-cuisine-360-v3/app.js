@@ -1,5 +1,5 @@
 'use strict';
-const WA='918104689152';
+const WA='9368576483';
 let menuData={categories:[],items:[]},selectedCategory='All',cart=loadJSON('vc360_cart',{}),deferredInstall=null,lastOrder='';
 const $=id=>document.getElementById(id), money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 function loadJSON(k,fallback){try{return JSON.parse(localStorage.getItem(k))??fallback}catch{return fallback}}
