@@ -6,7 +6,7 @@ Customer-facing restaurant menu and WhatsApp order enquiry PWA.
 - 27 menu categories and 181 transcribed menu entries from the supplied 16-page PDF.
 - Search, category filtering, sorting and cart quantity controls.
 - Cart and customer checkout draft saved locally on the device.
-- WhatsApp order and party/function enquiry preparation for 9368576489.
+- WhatsApp order and party/function enquiry preparation for 9368576483.
 - Online/offline status indicator and Service Worker cache for offline reopening after first successful online visit.
 - Five color themes; introductory home-page Hindi/English toggle.
 - UPI payment deliberately reserved for a future update; no payment is collected.
