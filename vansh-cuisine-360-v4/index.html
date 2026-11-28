@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en" data-theme="royal-gold">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0A0908">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="VANSH 360">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="description" content="VANSH CUISINE 360 — Pure vegetarian family restaurant, digital menu, WhatsApp ordering and party booking in Malpura, Agra.">
+  <meta property="og:title" content="VANSH CUISINE 360 | Royal Taste. Timeless Experience.">
+  <meta property="og:description" content="Explore our complete pure vegetarian digital menu, family dining, eggless cakes and party booking in Malpura, Agra.">
+  <meta property="og:type" content="website">
+  <title>VANSH CUISINE 360 | Royal Taste. Timeless Experience.</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/icons/icon-192.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="preload" as="image" href="./assets/images/hero-feast.webp" imagesrcset="./assets/images/hero-feast-sm.webp 768w, ./assets/images/hero-feast.webp 1440w" imagesizes="100vw">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="netbar" id="netbar" role="status" aria-live="polite">
+    <div class="wrap netbar-inner">
+      <span class="net-status">
+        <span id="netdot" aria-hidden="true"></span>
+        <span id="nettext">Checking connection…</span>
+      </span>
+      <button id="refreshBtn" class="linkbtn" type="button" data-i18n="refreshApp">Refresh app</button>
+      <span class="top-location" data-i18n="topLocation">Pure Veg · Malpura, Agra</span>
+    </div>
+  </div>
+
+  <header class="sitehead">
+    <div class="wrap headrow">
+      <a class="brand" href="#home" data-view="home" aria-label="VANSH CUISINE 360 Home">
+        <span class="monogram" aria-hidden="true">VC<small>360°</small></span>
+        <span class="brand-name">VANSH CUISINE 360</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button type="button" class="nav-link active" data-view="home" data-nav="home">Home</button>
+        <button type="button" class="nav-link" data-view="menu" data-nav="menu">Menu</button>
+        <button type="button" class="nav-link" data-view="party" data-nav="party">Party / Function</button>
+        <button type="button" class="nav-link" data-view="cart" data-nav="cart">Cart <span id="cartCount" class="count-num">0</span></button>
+      </nav>
+
+      <div class="headtools">
+        <select id="themeSelect" aria-label="Choose theme">
+          <option value="royal-gold">Royal Black &amp; Gold</option>
+          <option value="obsidian-ember">Obsidian &amp; Saffron</option>
+          <option value="emerald-darbar">Emerald Darbar</option>
+          <option value="burgundy-velvet">Velvet Maroon</option>
+          <option value="ivory-palace">Ivory Palace</option>
+        </select>
+        <button id="langBtn" class="outline tool-btn" type="button" aria-label="Switch language">हिंदी</button>
+        <button id="installBtn" class="gold tool-btn hidden" type="button" data-i18n="installApp">Install App</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-shell">
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="view-home" class="view active" aria-label="Homepage">
+
+      <!-- 1. Large Photographic Hero Banner -->
+      <div class="hero-stage">
+        <picture class="hero-picture">
+          <source media="(max-width: 720px)" srcset="./assets/images/hero-feast-sm.webp" type="image/webp">
+          <img
+            class="hero-photo"
+            src="./assets/images/hero-feast.webp"
+            srcset="./assets/images/hero-feast-sm.webp 768w, ./assets/images/hero-feast.webp 1440w"
+            sizes="100vw"
+            width="1440"
+            height="810"
+            fetchpriority="high"
+            decoding="async"
+            alt="Illustrative vegetarian fine-dining spread featuring artisan cheese pizza, paneer butter masala, garlic naan, and royal Indian thali"
+          >
+        </picture>
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="wrap hero-inner">
+          <div class="hero-copy">
+            <p class="kicker" data-i18n="heroKicker">Pure Vegetarian Family Restaurant · Malpura, Agra</p>
+            <h1 class="hero-title">VANSH <em>CUISINE 360</em></h1>
+            <p class="tagline" data-i18n="tagline">Royal Taste. Timeless Experience.</p>
+            <p class="hero-lead" data-i18n="heroLead">Handcrafted pure-vegetarian cuisine, warm family hospitality, eggless celebration cakes, and memorable gatherings near Badi Nahar, Malpura.</p>
+            <div class="hero-actions">
+              <button type="button" class="gold cta-lg" data-view="menu" data-i18n="exploreMenu">Explore Menu &amp; Order →</button>
+              <button type="button" class="outline cta-lg" data-view="party" data-i18n="bookParty">Book Party / Function</button>
+              <a class="green cta-lg" href="https://wa.me/918104689152" target="_blank" rel="noopener noreferrer" data-i18n="waRestaurant">WhatsApp Restaurant</a>
+            </div>
+            <div class="hero-meta" aria-label="Restaurant highlights">
+              <span data-i18n="proofVeg">100% Pure Vegetarian</span>
+              <span aria-hidden="true">·</span>
+              <span data-i18n="proofMenu">27 Categories &amp; 181 Dishes</span>
+              <span aria-hidden="true">·</span>
+              <span data-i18n="proofEvents">Family Dining &amp; Functions</span>
+            </div>
+          </div>
+        </div>
+        <span class="photo-credit" data-i18n="illustrativeShort">Illustrative culinary photography</span>
+      </div>
+
+      <div class="wrap">
+        <!-- 2. Restaurant Services -->
+        <section class="services-band" aria-label="Restaurant Services">
+          <article class="service-item">
+            <span class="service-svg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M7 17a2 2 0 1 0 4 0m6 0a2 2 0 1 0 4 0M3 11h11l3-4h3l1 4v6h-2M3 7h7"/></svg>
+            </span>
+            <div>
+              <h2 class="service-title" data-i18n="srvDeliveryTitle">Home Delivery</h2>
+              <p class="service-desc" data-i18n="srvDeliveryDesc">Availability &amp; timing confirmed by restaurant</p>
+            </div>
+          </article>
+
+          <article class="service-item">
+            <span class="service-svg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v9m14-9v9M8 10V6a4 4 0 0 1 8 0v4M2 19h20"/></svg>
+            </span>
+            <div>
+              <h2 class="service-title" data-i18n="srvDineTitle">Family Dining</h2>
+              <p class="service-desc" data-i18n="srvDineDesc">Pure vegetarian comfort for every occasion</p>
+            </div>
+          </article>
+
+          <article class="service-item">
+            <span class="service-svg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m6.36-.36-2.12 2.12M21 12h-3M5.64 5.64l2.12 2.12M3 12h3M7 21h10l-1.5-8h-7L7 21Z"/></svg>
+            </span>
+            <div>
+              <h2 class="service-title" data-i18n="srvPartyTitle">Party &amp; Functions</h2>
+              <p class="service-desc" data-i18n="srvPartyDesc">Birthday · Kitty Party · Ring Ceremony</p>
+            </div>
+          </article>
+
+          <article class="service-item">
+            <span class="service-svg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c1 1.5 1 2.8 0 4-1-1.2-1-2.5 0-4ZM4 12h16v8H4v-8Zm0 4c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 6-2"/></svg>
+            </span>
+            <div>
+              <h2 class="service-title" data-i18n="srvCakeTitle">Eggless Cakes</h2>
+              <p class="service-desc" data-i18n="srvCakeDesc">Fresh celebration cakes crafted without egg</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- 3. 12 Photographic Food Categories -->
+        <section class="home-section" aria-labelledby="categories-heading">
+          <div class="section-header">
+            <p class="kicker" data-i18n="catKicker">Signature Kitchen Selections</p>
+            <h2 id="categories-heading" data-i18n="catHeading">Explore Our 12 Culinary Categories</h2>
+            <p class="section-sub" data-i18n="catSub">Tap any category to open its complete dish list and prices. Category visuals are illustrative food photography.</p>
+          </div>
+
+          <div class="category-photo-grid" id="homeCategoryGrid">
+            <button type="button" class="cat-photo-card" data-view="menu" data-category="Burger">
+              <div class="media-frame">
+                <img src="./assets/images/cat-burger.webp" srcset="./assets/images/cat-burger-sm.webp 480w, ./assets/images/cat-burger.webp 800w" sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Illustrative food photography of crispy vegetarian cheese burger with fries">
+              </div>
+              <div class="cat-overlay">
+                <strong data-cat-label="Burger">Burger</strong>
+                <span class="cat-meta" data-cat-count="Burger">15 dishes · From ₹60</span>
+              </div>
+            </button>
+
+            <button type="button" class="cat-photo-card" data-view="menu" data-category="Pizza">
+              <div class="media-frame">
+                <img src="./assets/images/cat-pizza.webp" srcset="./assets/images/cat-pizza-sm.webp 480w, ./assets/images/cat-pizza.webp 800w" sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Illustrative food photography of freshly baked vegetarian paneer pizza">
+              </div>
+              <div class="cat-overlay">
+                <strong data-cat-label="Pizza">Pizza</strong>
+                <span class="cat-meta" data-cat-count="Pizza">9 dishes · From ₹149</span>
+              </div>
+            </button>
+
+            <button type="button" class="cat-photo-card" data-view="menu" data-category="Pasta">
+              <div class="media-frame">
+                <img src="./assets/images/cat-pasta.webp" srcset="./assets/images/cat-pasta-sm.webp 480w, ./assets/images/cat-pasta.webp 800w" sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Illustrative food photography of creamy vegetarian penne pasta with garlic bread">
+              </div>
+              <div class="cat-overlay">
+                <strong data-cat-label="Pasta">Pasta</strong>
+                <span class="cat-meta" data-cat-count="Pasta">3 dishes · From ₹150</span>
+              </div>
+            </button>
+
+            <button type="button" class="cat-photo-card" data-view="menu" data-category="Sandwich">
+              <div class="media-frame">
+                <img src="./assets/images/cat-sandwich.webp" srcset="./assets/images/cat-sandwich-sm.webp 480w, ./assets/images/cat-sandwich.webp 800w" sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Illustrative food photography of double-decker grilled paneer cheese sandwich">
+              </div>
+              <div class="cat-overlay">
+                <strong data-cat-label="Sandwich">Sandwich</strong>
+                <span class="cat-meta" data-cat-count="Sandwich">6 dishes · From ₹90</span>
+              </div>
+            </button>
+
+            <button type="button" class="cat-photo-card" data-view="menu" data-category="Momos">
+              <div class="media-frame">
+                <img src="./assets/images/cat-momos.webp" srcset="./assets/images/cat-momos-sm.webp 480w, ./assets/images/cat-momos.webp 800w" sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Illustrative food photography of steamed and tandoori vegetarian momos with chutney">
+              </div>
+              <div class="cat-overlay">
+                <strong data-cat-label="Momos">Momos</strong>
+                <span class="cat-meta" data-cat-count="Momos">7 dishes · From ₹80</span>
+              </div>
+            </button>
+
+            <button type="button" class="cat-photo-card" data-view="menu" data-category="Milk Shakes">
+              <div class="media-frame">
+                <img src="./assets/images/cat-milkshakes.webp" srcset="./assets/images/cat-milkshakes-sm.webp 480w, ./assets/images/cat-milkshakes.webp 800w" sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Illustrative food photography of thick chocolate Oreo and KitKat milk shakes">
+              </div>
+              <div class="cat-overlay">
+                <strong data-cat-label="Milk Shakes">Milk Shakes</strong>
+                <span class="cat-meta" data-cat-count="Milk Shakes">10 dishes · From ₹60</span>
+              </div>
+            </button>
+
+            <button type="button" class="cat-photo-card" data-view="menu" data-category="Dosa">
+              <div class="media-frame">
+                <img src="./assets/images/cat-dosa.webp" srcset="./assets/images/cat-dosa-sm.webp 480w, ./assets/images/cat-dosa.webp 800w" sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Illustrative food photography of crispy South Indian masala dosa with sambar and chutneys">
+              </div>
+              <div class="cat-overlay">
+                <strong data-cat-label="Dosa">Dosa</strong>
+                <span class="cat-meta" data-cat-count="Dosa">4 dishes · From ₹50</span>
+              </div>
+            </button>
+
+            <button type="button" class="cat-photo-card" data-view="menu" data-category="Main Course">
+              <div class="media-frame">
+                <img src="./assets/images/cat-main-course.webp" srcset="./assets/images/cat-main-course-sm.webp 480w, ./assets/images/cat-main-course.webp 800w" sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Illustrative food photography of vegetarian main course curries and chilli paneer">
+              </div>
+              <div class="cat-overlay">
+                <strong data-cat-label="Main Course">Main Course</strong>
+                <span class="cat-meta" data-cat-count="Main Course">11 dishes · From ₹99</span>
+              </div>
+            </button>
+
+            <button type="button" class="cat-photo-card" data-view="menu" data-category="Thali">
+              <div class="media-frame">
+                <img src="./assets/images/cat-thali.webp" srcset="./assets/images/cat-thali-sm.webp 480w, ./assets/images/cat-thali.webp 800w" sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Illustrative food photography of royal North Indian vegetarian thali platter">
+              </div>
+              <div class="cat-overlay">
+                <strong data-cat-label="Thali">Thali</strong>
+                <span class="cat-meta" data-cat-count="Thali">3 dishes · From ₹120</span>
+              </div>
+            </button>
+
+            <button type="button" class="cat-photo-card" data-view="menu" data-category="Rice & Biryani">
+              <div class="media-frame">
+                <img src="./assets/images/cat-rice-biryani.webp" srcset="./assets/images/cat-rice-biryani-sm.webp 480w, ./assets/images/cat-rice-biryani.webp 800w" sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Illustrative food photography of aromatic saffron paneer dum biryani with raita">
+              </div>
+              <div class="cat-overlay">
+                <strong data-cat-label="Rice & Biryani">Rice &amp; Biryani</strong>
+                <span class="cat-meta" data-cat-count="Rice & Biryani">5 dishes · From ₹50</span>
+              </div>
+            </button>
+
+            <button type="button" class="cat-photo-card" data-view="menu" data-category="Cakes Without Egg">
+              <div class="media-frame">
+                <img src="./assets/images/cat-eggless-cakes.webp" srcset="./assets/images/cat-eggless-cakes-sm.webp 480w, ./assets/images/cat-eggless-cakes.webp 800w" sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Illustrative food photography of rich eggless chocolate black forest celebration cake">
+              </div>
+              <div class="cat-overlay">
+                <strong data-cat-label="Eggless Cakes">Eggless Cakes</strong>
+                <span class="cat-meta" data-cat-count="Cakes Without Egg">10 dishes · From ₹160</span>
+              </div>
+            </button>
+
+            <button type="button" class="cat-photo-card" data-view="menu" data-category="Mocktails">
+              <div class="media-frame">
+                <img src="./assets/images/cat-mocktails.webp" srcset="./assets/images/cat-mocktails-sm.webp 480w, ./assets/images/cat-mocktails.webp 800w" sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Illustrative food photography of mint mojito and blue curacao mocktails with lime">
+              </div>
+              <div class="cat-overlay">
+                <strong data-cat-label="Mocktails">Mocktails</strong>
+                <span class="cat-meta" data-cat-count="Mocktails">4 dishes · From ₹80</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="section-cta-row">
+            <button type="button" class="gold cta-lg" data-view="menu" data-category="All" data-i18n="viewFullMenu">View Complete Menu (27 Categories · 181 Dishes) →</button>
+          </div>
+        </section>
+
+        <!-- 4. Today's Special Recommendations (Exact menu-data.json prices only) -->
+        <section class="home-section" aria-labelledby="specials-heading">
+          <div class="section-header">
+            <p class="kicker" data-i18n="specKicker">Chef's Curated Highlights</p>
+            <h2 id="specials-heading" data-i18n="specHeading">Today's Special Recommendations</h2>
+            <p class="section-sub" data-i18n="specSub">Direct picks from our official menu — prices shown match our live menu-data.json with zero markup.</p>
+          </div>
+
+          <div class="specials-grid" id="specialsGrid">
+            <article class="special-card" data-dish-id="dish-151">
+              <div class="special-media">
+                <img src="./assets/images/cat-main-course.webp" srcset="./assets/images/cat-main-course-sm.webp 480w, ./assets/images/cat-main-course.webp 800w" sizes="(max-width:720px) 100vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Illustrative photograph of Paneer Butter Masala">
+              </div>
+              <div class="special-body">
+                <span class="special-cat">Indian Food</span>
+                <h3>Paneer Butter Masala</h3>
+                <div class="special-foot">
+                  <strong class="price-tag">₹170</strong>
+                  <button type="button" class="gold sm-btn" data-add-dish="dish-151">Add +</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="special-card" data-dish-id="dish-18">
+              <div class="special-media">
+                <img src="./assets/images/cat-pizza.webp" srcset="./assets/images/cat-pizza-sm.webp 480w, ./assets/images/cat-pizza.webp 800w" sizes="(max-width:720px) 100vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Illustrative photograph of Indo Masala Paneer Pizza (8 inches)">
+              </div>
+              <div class="special-body">
+                <span class="special-cat">Pizza</span>
+                <h3>Indo Masala Paneer Pizza (8 inches)</h3>
+                <div class="special-foot">
+                  <strong class="price-tag">₹190</strong>
+                  <button type="button" class="gold sm-btn" data-add-dish="dish-18">Add +</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="special-card" data-dish-id="dish-127">
+              <div class="special-media">
+                <img src="./assets/images/cat-thali.webp" srcset="./assets/images/cat-thali-sm.webp 480w, ./assets/images/cat-thali.webp 800w" sizes="(max-width:720px) 100vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Illustrative photograph of Deluxe Thali">
+              </div>
+              <div class="special-body">
+                <span class="special-cat">Thali</span>
+                <h3>Deluxe Thali (3 roti, 2 sabzi, dal, rice, raita, salad, papad, sweet)</h3>
+                <div class="special-foot">
+                  <strong class="price-tag">₹200</strong>
+                  <button type="button" class="gold sm-btn" data-add-dish="dish-127">Add +</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="special-card" data-dish-id="dish-175">
+              <div class="special-media">
+                <img src="./assets/images/cat-rice-biryani.webp" srcset="./assets/images/cat-rice-biryani-sm.webp 480w, ./assets/images/cat-rice-biryani.webp 800w" sizes="(max-width:720px) 100vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Illustrative photograph of Paneer Biryani">
+              </div>
+              <div class="special-body">
+                <span class="special-cat">Rice &amp; Biryani</span>
+                <h3>Paneer Biryani</h3>
+                <div class="special-foot">
+                  <strong class="price-tag">₹160</strong>
+                  <button type="button" class="gold sm-btn" data-add-dish="dish-175">Add +</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 5. Restaurant Gallery -->
+        <section class="home-section" aria-labelledby="gallery-heading">
+          <div class="section-header">
+            <p class="kicker" data-i18n="galKicker">The Vansh Experience</p>
+            <h2 id="gallery-heading" data-i18n="galHeading">Culinary &amp; Dining Showcase</h2>
+            <p class="section-sub" data-i18n="galSub">Illustrative culinary &amp; hospitality photography — presented to showcase our cuisine categories and dining warmth, not actual photographs of the premises.</p>
+          </div>
+
+          <div class="gallery-grid">
+            <figure class="gallery-tile gallery-wide">
+              <img src="./assets/images/dining-ambience.webp" srcset="./assets/images/dining-ambience-sm.webp 640w, ./assets/images/dining-ambience.webp 1200w" sizes="(max-width:768px) 100vw, 50vw" width="1200" height="675" loading="lazy" decoding="async" alt="Illustrative hospitality photograph of an inviting contemporary family dining space">
+              <figcaption data-i18n="galCap1">Warm Family Hospitality (Illustrative)</figcaption>
+            </figure>
+
+            <figure class="gallery-tile">
+              <img src="./assets/images/cat-thali.webp" srcset="./assets/images/cat-thali-sm.webp 480w, ./assets/images/cat-thali.webp 800w" sizes="(max-width:768px) 50vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Illustrative food photograph of North Indian vegetarian thali">
+              <figcaption data-i18n="galCap2">Royal Indian Thalis (Illustrative)</figcaption>
+            </figure>
+
+            <figure class="gallery-tile">
+              <img src="./assets/images/cat-eggless-cakes.webp" srcset="./assets/images/cat-eggless-cakes-sm.webp 480w, ./assets/images/cat-eggless-cakes.webp 800w" sizes="(max-width:768px) 50vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Illustrative food photograph of eggless celebration cake">
+              <figcaption data-i18n="galCap3">Eggless Celebration Cakes (Illustrative)</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 6. WhatsApp Direct Order CTA -->
+        <section class="wa-banner panel" aria-label="Direct WhatsApp Ordering">
+          <div class="wa-banner-copy">
+            <p class="kicker" data-i18n="waKicker">Instant Table, Order &amp; Party Assistance</p>
+            <h2 data-i18n="waHeading">Ready to Order or Plan a Family Celebration?</h2>
+            <p class="muted" data-i18n="waSub">Build your cart in our digital menu or message VANSH CUISINE 360 directly on WhatsApp for quick assistance.</p>
+          </div>
+          <div class="wa-banner-actions">
+            <a class="green cta-lg" href="https://wa.me/918104689152" target="_blank" rel="noopener noreferrer" data-i18n="waChatBtn">Chat on WhatsApp ↗</a>
+            <button type="button" class="outline cta-lg" data-view="party" data-i18n="waPartyBtn">Enquire for Party</button>
+          </div>
+        </section>
+
+        <!-- 7. Contact & Google Maps -->
+        <section class="contact panel" aria-labelledby="contact-heading">
+          <div class="contact-info">
+            <p class="kicker" data-i18n="contactKicker">Visit Us · Malpura, Agra</p>
+            <h2 id="contact-heading">VANSH CUISINE 360</h2>
+            <p class="contact-address">Near Badi Nahar, Katara Market, Village &amp; Post Malpura, Agra 283102, Uttar Pradesh, India.</p>
+            <div class="contact-links">
+              <a href="tel:9368576489">Call 9368576489</a>
+              <span aria-hidden="true">·</span>
+              <a href="tel:8104689152">Call 8104689152</a>
+              <span aria-hidden="true">·</span>
+              <a href="mailto:vanshcuisine360@gmail.com">vanshcuisine360@gmail.com</a>
+            </div>
+            <div class="contact-actions">
+              <a class="outline" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=VANSH+CUISINE+360+Near+Badi+Nahar+Katara+Market+Malpura+Agra+283102" data-i18n="openMaps">Open in Google Maps ↗</a>
+              <a class="green" target="_blank" rel="noopener noreferrer" href="https://wa.me/918104689152" data-i18n="waRestaurant">WhatsApp Restaurant</a>
+              <button type="button" id="shareQrBtn" class="gold" data-i18n="shareQrBtn">Share via QR Code</button>
+            </div>
+          </div>
+          <div class="contact-media">
+            <img src="./assets/images/dining-ambience.webp" srcset="./assets/images/dining-ambience-sm.webp 640w, ./assets/images/dining-ambience.webp 1200w" sizes="(max-width:768px) 100vw, 40vw" width="1200" height="675" loading="lazy" decoding="async" alt="Illustrative hospitality photograph representing VANSH CUISINE 360 family dining">
+            <span class="media-note" data-i18n="illustrativeDining">Illustrative hospitality imagery</span>
+          </div>
+        </section>
+
+        <!-- 8. Bilingual Order Policy -->
+        <section class="policy panel" aria-labelledby="policy-heading">
+          <h2 id="policy-heading" class="policy-title">Order Policy / ऑर्डर नीति</h2>
+          <p lang="hi" class="policy-hi">ध्यान दें: ऑर्डर देने के बाद उसे रद्द नहीं किया जा सकता। रद्द होने पर बिल की पूरी राशि देय होगी।</p>
+          <p class="policy-en">Orders cannot be cancelled once placed. If an order is cancelled, the full bill amount must be paid.</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- ==================== MENU VIEW ==================== -->
+    <section id="view-menu" class="view" aria-label="Complete Digital Menu">
+      <div class="wrap">
+        <div class="sectionhead">
+          <div>
+            <p class="kicker" data-i18n="menuKicker">Explore the Menu</p>
+            <h1 data-i18n="menuTitle">Complete Digital Menu</h1>
+            <p class="muted" id="menuStats">Loading menu…</p>
+          </div>
+          <button type="button" class="gold" data-view="cart" data-i18n="viewCartBtn">View Cart</button>
+        </div>
+
+        <div class="toolbar">
+          <input id="searchInput" type="search" placeholder="Search 181 vegetarian dishes…" aria-label="Search menu">
+          <select id="sortSelect" aria-label="Sort menu">
+            <option value="default">Menu order</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="az">Name: A to Z</option>
+          </select>
+        </div>
+
+        <div id="categoryChips" class="categorychips" role="tablist" aria-label="Menu categories"></div>
+        <div id="menuGrid" class="menugrid" aria-live="polite"></div>
+
+        <div id="emptyMenu" class="empty-state hidden">
+          <p class="muted" data-i18n="emptyMenuText">No matching dishes found.</p>
+          <button type="button" id="resetFiltersBtn" class="outline" data-i18n="resetFilters">Show All Dishes</button>
+        </div>
+
+        <div class="notice" data-i18n="mrpNotice">Items marked MRP are billed at the actual printed-pack MRP confirmed by the restaurant. Some Burger entries are marked for owner verification because the printed layout has ambiguous line wrapping. Please confirm before final ordering.</div>
+      </div>
+    </section>
+
+    <!-- ==================== CART & CHECKOUT VIEW ==================== -->
+    <section id="view-cart" class="view" aria-label="Cart and Checkout">
+      <div class="wrap">
+        <div class="sectionhead">
+          <div>
+            <p class="kicker" data-i18n="cartKicker">Your Selection</p>
+            <h1 data-i18n="cartTitle">Cart &amp; Checkout</h1>
+          </div>
+          <button type="button" class="outline" data-view="menu" data-i18n="addMoreBtn">Add More Items</button>
+        </div>
+
+        <div class="twocol">
+          <div class="panel">
+            <h2><span data-i18n="selectedItems">Selected Items</span> <span id="cartUnits" class="muted"></span></h2>
+            <div id="cartItems"></div>
+            <div class="billrow"><span data-i18n="subtotalLabel">Items subtotal (priced items)</span><b id="subtotal" class="num">₹0</b></div>
+            <div class="billrow"><span data-i18n="mrpLabel">MRP items</span><b id="mrpCount">None</b></div>
+            <div class="billrow total"><span data-i18n="estimatedLabel">Estimated subtotal</span><b id="estimatedTotal" class="num">₹0</b></div>
+            <p class="muted small-note" data-i18n="billDisclaimer">MRP products are excluded from the numeric estimate until actual MRP is confirmed. Delivery charges, taxes and discounts are not assumed.</p>
+            <div class="clear-wrap">
+              <button type="button" id="clearCart" class="danger outline" data-i18n="clearCartBtn">Clear Cart</button>
+            </div>
+          </div>
+
+          <form id="checkoutForm" class="panel" novalidate>
+            <h2 data-i18n="customerDetails">Customer Details</h2>
+            <label for="custName">Name *</label>
+            <input id="custName" name="custName" required minlength="2" maxlength="80" autocomplete="name" placeholder="Your full name">
+
+            <label for="custPhone">Mobile number *</label>
+            <input id="custPhone" name="custPhone" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel" placeholder="10-digit mobile number">
+
+            <label for="orderType">Order type *</label>
+            <select id="orderType" name="orderType">
+              <option value="Home Delivery">Home Delivery</option>
+              <option value="Takeaway / Pickup">Takeaway / Pickup</option>
+            </select>
+
+            <div id="addressFields">
+              <label for="custAddress">Complete delivery address *</label>
+              <textarea id="custAddress" name="custAddress" required maxlength="300" placeholder="House / street / village / sector"></textarea>
+
+              <label for="landmark">Landmark</label>
+              <input id="landmark" name="landmark" maxlength="120" placeholder="Nearby landmark (optional)">
+            </div>
+
+            <label for="instructions">Special instructions (optional)</label>
+            <textarea id="instructions" name="instructions" maxlength="300" placeholder="Spice level, delivery note, cake message…"></textarea>
+
+            <div class="notice" data-i18n="upiNotice">UPI Payment option will be added in a future update. No payment is collected in this version.</div>
+
+            <button class="green full" type="submit" data-i18n="prepareWaOrder">Prepare Order on WhatsApp</button>
+            <p class="muted small-note" data-i18n="waDisclaimer">WhatsApp will open with your order request. This does not mean the restaurant has accepted or confirmed it.</p>
+            <div id="orderStatus" class="status hidden" role="status" aria-live="polite"></div>
+            <button type="button" id="copyOrder" class="outline full" data-i18n="copySummary">Copy Order Summary</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PARTY / FUNCTION VIEW ==================== -->
+    <section id="view-party" class="view" aria-label="Party and Function Booking">
+      <div class="wrap">
+        <div class="sectionhead">
+          <div>
+            <p class="kicker" data-i18n="partyKicker">Celebrations &amp; Events</p>
+            <h1 data-i18n="partyTitle">Party &amp; Function Booking</h1>
+            <p class="muted" data-i18n="partySub">Birthday Party · Kitty Party · Ring Ceremony · Family Functions</p>
+          </div>
+        </div>
+
+        <div class="twocol">
+          <form id="partyForm" class="panel" novalidate>
+            <label for="partyName">Full name *</label>
+            <input id="partyName" name="partyName" required minlength="2" maxlength="80" placeholder="Your full name">
+
+            <label for="partyPhone">Mobile number *</label>
+            <input id="partyPhone" name="partyPhone" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number">
+
+            <label for="partyType">Function type *</label>
+            <select id="partyType" name="partyType">
+              <option value="Birthday Party">Birthday Party</option>
+              <option value="Kitty Party">Kitty Party</option>
+              <option value="Ring Ceremony">Ring Ceremony</option>
+              <option value="Family Function">Family Function</option>
+              <option value="Other Event">Other Event</option>
+            </select>
+
+            <label for="partyDate">Event date *</label>
+            <input id="partyDate" name="partyDate" type="date" required>
+
+            <label for="partyGuests">Estimated guests *</label>
+            <input id="partyGuests" name="partyGuests" type="number" min="5" max="1000" required placeholder="e.g. 40">
+
+            <label for="partyNeeds">Menu preferences / requirements</label>
+            <textarea id="partyNeeds" name="partyNeeds" maxlength="500" placeholder="Preferred starters, thali, cake weight, timing…"></textarea>
+
+            <button class="green full" type="submit" data-i18n="sendPartyWa">Send Booking Enquiry on WhatsApp</button>
+            <div id="partyStatus" class="status hidden" role="status" aria-live="polite"></div>
+          </form>
+
+          <div class="panel party-info-panel">
+            <h2 data-i18n="planCelebration">Plan Your Celebration</h2>
+            <p data-i18n="partyBody1">Birthday Party, Kitty Party, Ring Ceremony, and all types of family function booking enquiries are welcome at VANSH CUISINE 360.</p>
+            <p class="muted" data-i18n="partyBody2">Final date availability, custom pure-vegetarian menus, eggless celebration cakes, and package pricing will be confirmed directly by the restaurant.</p>
+            <div class="party-photo-wrap">
+              <img src="./assets/images/cat-eggless-cakes.webp" srcset="./assets/images/cat-eggless-cakes-sm.webp 480w, ./assets/images/cat-eggless-cakes.webp 800w" sizes="(max-width:768px) 100vw, 40vw" width="800" height="600" loading="lazy" decoding="async" alt="Illustrative photograph of eggless celebration cake">
+              <span class="media-note" data-i18n="illustrativeShort">Illustrative culinary photography</span>
+            </div>
+            <div class="contact-actions">
+              <a class="outline" href="tel:9368576489">Call 9368576489</a>
+              <a class="outline" href="tel:8104689152">Call 8104689152</a>
+              <a class="green" href="https://wa.me/918104689152" target="_blank" rel="noopener noreferrer" data-i18n="waRestaurant">WhatsApp Restaurant</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sitefoot">
+    <div class="wrap foot-inner">
+      <strong class="foot-brand">VANSH CUISINE 360</strong>
+      <p class="foot-tag" data-i18n="tagline">Royal Taste. Timeless Experience.</p>
+      <p class="foot-addr">Near Badi Nahar, Katara Market, Village &amp; Post Malpura, Agra 283102, Uttar Pradesh, India.</p>
+      <p class="foot-links">
+        <a href="tel:9368576489">9368576489</a>
+        <span aria-hidden="true">·</span>
+        <a href="tel:8104689152">8104689152</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://wa.me/918104689152" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </p>
+      <small class="foot-note" data-i18n="footNote">Customer ordering app · UPI payment reserved for a future update · Food &amp; dining photos are illustrative</small>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobilebar" aria-label="Mobile navigation">
+    <button type="button" class="mob-item active" data-view="home" data-nav="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+      <small data-i18n="navHome">Home</small>
+    </button>
+    <button type="button" class="mob-item" data-view="menu" data-nav="menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <small data-i18n="navMenu">Menu</small>
+    </button>
+    <button type="button" class="mob-item" data-view="party" data-nav="party">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 9 7l8 8-12 4ZM14 4l1 3m4 0-2 2m-1 4 3 1"/></svg>
+      <small data-i18n="navParty">Party</small>
+    </button>
+    <button type="button" class="mob-item" data-view="cart" data-nav="cart">
+      <span class="mob-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20.5 8H6.2"/></svg>
+        <span id="mobileCount" class="mob-badge">0</span>
+      </span>
+      <small data-i18n="navCart">Cart</small>
+    </button>
+    <a class="mob-item" href="tel:8104689152">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+      <small data-i18n="navCall">Call</small>
+    </a>
+  </nav>
+
+  <!-- iOS Safari PWA Install Helper Dialog -->
+  <div id="iosInstallModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="iosModalTitle">
+    <div class="modal-card panel">
+      <h2 id="iosModalTitle" data-i18n="iosTitle">Install VANSH CUISINE 360</h2>
+      <p class="muted" data-i18n="iosSteps">1. Tap the Share button in Safari.<br>2. Scroll down and select "Add to Home Screen".</p>
+      <button type="button" id="iosModalClose" class="gold full" data-i18n="closeBtn">Close</button>
+    </div>
+  </div>
+
+  <!-- Share via QR Code Modal -->
+  <div id="qrShareModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-card qr-modal-card panel">
+      <p class="kicker" data-i18n="qrKicker">Instant Mobile Menu</p>
+      <h2 id="qrModalTitle" data-i18n="qrTitle">Share via QR Code</h2>
+      <p class="muted qr-sub" data-i18n="qrSubtitle">Scan this QR code with any phone camera to open the VANSH CUISINE 360 digital menu &amp; app.</p>
+      <div class="qr-frame" aria-label="QR code linking to VANSH CUISINE 360 app">
+        <div id="qrCodeContainer" class="qr-svg-host"></div>
+        <span class="qr-caption" data-i18n="qrCaption">VANSH CUISINE 360 · Pure Veg</span>
+      </div>
+      <p id="qrUrlDisplay" class="qr-url"></p>
+      <div class="qr-actions">
+        <button type="button" id="qrCopyUrlBtn" class="outline" data-i18n="qrCopyLink">Copy App Link</button>
+        <button type="button" id="qrModalClose" class="gold" data-i18n="closeBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
