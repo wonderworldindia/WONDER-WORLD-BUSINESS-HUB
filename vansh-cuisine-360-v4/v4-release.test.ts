@@ -117,17 +117,17 @@ test('V4 input sanitization strips control characters and preserves exact WhatsA
   assert.match(msg, /MRP items: 1 unit\(s\)/);
 
   const waUrl = core.buildWhatsAppUrl(msg);
-  assert.ok(waUrl.startsWith('https://wa.me/918104689152?text='));
+  assert.ok(waUrl.startsWith('https://wa.me/9368576483?text='));
 
-  // All WhatsApp URLs in V4 index.html must exclusively point to 918104689152
+  // All WhatsApp URLs in V4 index.html must exclusively point to 9368576483
   const waLinks = [...v4Html.matchAll(/https:\/\/wa\.me\/(\d+)/g)].map(m => m[1]);
   assert.ok(waLinks.length >= 4);
   for (const num of waLinks) {
-    assert.equal(num, '918104689152');
+    assert.equal(num, '9368576483');
   }
 
   // Telephone links preserved
-  assert.match(v4Html, /href="tel:9368576489"/);
+  assert.doesNotMatch(v4Html, /9368576489/);
   assert.match(v4Html, /href="tel:8104689152"/);
 });
 
