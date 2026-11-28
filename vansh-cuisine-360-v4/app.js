@@ -1,15 +1,15 @@
 'use strict';
 
-const WA_NUMBER = '918104689152';
+const WA_NUMBER = '9368576483';
 const WA_BASE_URL = `https://wa.me/${WA_NUMBER}`;
 const ALLOWED_THEMES = ['royal-gold', 'obsidian-ember', 'emerald-darbar', 'burgundy-velvet', 'ivory-palace'];
 
 // Featured dishes mapped strictly to real menu-data.json IDs (never invent prices)
 const FEATURED_SPECIALS = [
-  { id: 'dish-151', image: './assets/images/cat-main-course.webp', imageSm: './assets/images/cat-main-course-sm.webp' },
-  { id: 'dish-18', image: './assets/images/cat-pizza.webp', imageSm: './assets/images/cat-pizza-sm.webp' },
-  { id: 'dish-127', image: './assets/images/cat-thali.webp', imageSm: './assets/images/cat-thali-sm.webp' },
-  { id: 'dish-175', image: './assets/images/cat-rice-biryani.webp', imageSm: './assets/images/cat-rice-biryani-sm.webp' }
+  { id: 'dish-151', image: './cat-main-course.webp', imageSm: './cat-main-course-sm.webp' },
+  { id: 'dish-18', image: './cat-pizza.webp', imageSm: './cat-pizza-sm.webp' },
+  { id: 'dish-127', image: './cat-thali.webp', imageSm: './cat-thali-sm.webp' },
+  { id: 'dish-175', image: './cat-rice-biryani.webp', imageSm: './cat-rice-biryani-sm.webp' }
 ];
 
 // ==================== PURE CORE LOGIC (Exported for Unit Testing) ====================
