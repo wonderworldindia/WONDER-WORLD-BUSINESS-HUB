@@ -1,7 +1,7 @@
 'use strict';
 
 const PREFIX = 'vansh-cuisine-360-v4-';
-const CACHE = PREFIX + '2026-11-29-v4-prod-3';
+const CACHE = PREFIX + '2026-11-29-v4-prod-4';
 
 const CORE = [
   './',
