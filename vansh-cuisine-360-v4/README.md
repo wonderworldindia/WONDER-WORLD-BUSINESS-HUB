@@ -5,9 +5,9 @@ Prepared as a clean, hardened production release copy derived strictly from the 
 ## Preserved Baseline
 - Exact `menu-data.json` (27 categories, 181 dishes, 178 fixed-price items, 3 MRP items, 6 owner-verification flags) — SHA-256 identical to V3
 - All branding, visual design, Royal Black / Champagne Gold / Warm Ivory palette, and all 5 themes
-- WhatsApp destination strictly `https://wa.me/918104689152` and unchanged telephone links (`tel:9368576489`, `tel:8104689152`)
+- WhatsApp destination strictly `https://wa.me/9368576483` and unchanged telephone links (removed legacy number `9368576489`, `tel:8104689152`)
 - Responsive HD WebP category & hero photography explicitly disclosed as illustrative culinary/hospitality photography
-- Bilingual Hindi/English UI, cart persistence, party/function booking, and V3-compatible service worker cache namespace (`vansh-cuisine-360-v3-*`)
+- Bilingual Hindi/English UI, cart persistence, party/function booking, and V3-compatible service worker cache namespace (`vansh-cuisine-360-v4-*`)
 
 ## Hardening & Fixes Applied in V4
 1. **360px Android Mobile Layout**: Fixed horizontal overflow (`scrollWidth: 370px -> 360px`) caused by the full-width `View Complete Menu` button on 360px screens.
