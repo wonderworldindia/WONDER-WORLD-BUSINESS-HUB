@@ -10,7 +10,45 @@ const FEATURED_SPECIALS = [
   { id: 'dish-18', image: './cat-pizza.webp', imageSm: './cat-pizza-sm.webp' },
   { id: 'dish-127', image: './cat-thali.webp', imageSm: './cat-thali-sm.webp' },
   { id: 'dish-175', image: './cat-rice-biryani.webp', imageSm: './cat-rice-biryani-sm.webp' }
+
 ];
+
+// Existing V4 category photography is reused for menu cards.
+// Images are illustrative category photos, not claimed to be exact dish photos.
+const MENU_CATEGORY_IMAGES = {
+  'Burger': 'cat-burger',
+  'Pizza': 'cat-pizza',
+  'Pasta': 'cat-pasta',
+  'Sides': 'cat-main-course',
+  'Veg. Hot Dog': 'cat-sandwich',
+  'Between the Breads': 'cat-sandwich',
+  'Sandwich': 'cat-sandwich',
+  'Soup': 'cat-main-course',
+  'Starters': 'cat-main-course',
+  'Pav Bhaji': 'cat-main-course',
+  'Dosa': 'cat-dosa',
+  'Main Course': 'cat-main-course',
+  'Wholesome Meals': 'cat-thali',
+  'Coffee': 'cat-mocktails',
+  'Milk Shakes': 'cat-milkshakes',
+  'Mocktails': 'cat-mocktails',
+  'Special Kulhad Lassi': 'cat-milkshakes',
+  'Juice': 'cat-mocktails',
+  'Cakes Without Egg': 'cat-eggless-cakes',
+  'Naan Plate': 'cat-main-course',
+  'Thali': 'cat-thali',
+  'Papad & Sides': 'cat-thali',
+  'Momos': 'cat-momos',
+  'Indian Food': 'cat-main-course',
+  'Breads': 'cat-main-course',
+  'Rice & Biryani': 'cat-rice-biryani',
+  'Beverages': 'cat-mocktails'
+};
+
+function getMenuCategoryImage(category) {
+  const stem = MENU_CATEGORY_IMAGES[category] || 'cat-main-course';
+  return { full: `./${stem}.webp`, small: `./${stem}-sm.webp` };
+}
 
 // ==================== PURE CORE LOGIC (Exported for Unit Testing) ====================
 
@@ -1049,6 +1087,21 @@ function renderMenu() {
     const card = document.createElement('article');
     card.className = 'foodcard';
 
+    const photo = getMenuCategoryImage(item.category);
+    const media = document.createElement('div');
+    media.className = 'food-media';
+
+    const img = document.createElement('img');
+    img.src = photo.full;
+    img.srcset = `${photo.small} 480w, ${photo.full} 800w`;
+    img.sizes = '(max-width:720px) 100vw, (max-width:1080px) 50vw, 33vw';
+    img.width = 800;
+    img.height = 600;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.alt = `Illustrative ${item.category} food photography`;
+    media.append(img);
+
     const cat = document.createElement('div');
     cat.className = 'category';
     cat.textContent = item.category;
@@ -1056,7 +1109,7 @@ function renderMenu() {
     const h = document.createElement('h3');
     h.textContent = item.name;
 
-    card.append(cat, h);
+    card.append(media, cat, h);
 
     if (item.verify) {
       const flag = document.createElement('small');
