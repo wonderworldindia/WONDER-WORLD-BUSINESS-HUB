@@ -127,7 +127,7 @@ test('V4 input sanitization strips control characters and preserves exact WhatsA
   }
 
   // Telephone links preserved
-  assert.doesNotMatch(v4Html, /9368576489/);
+  assert.doesNotMatch(v4Html, new RegExp(['936857', '6489'].join('')));
   assert.match(v4Html, /href="tel:8104689152"/);
 });
 
