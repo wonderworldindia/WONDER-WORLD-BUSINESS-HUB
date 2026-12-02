@@ -3,7 +3,53 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
     function isAdmin() { return signedIn() && request.auth.token.admin == true; }
-    function validPhone(value) { return value is string && value.size() >= 10 && value.size() <= 20; }
+    function validPhone(value) { return value is string && value.matches('^[+]?[0-9 -]{10,16}
+    function validName(value) { return value is string && value.size() >= 1 && value.size() <= 80; }
+
+    match /orderRequests/{requestId} {
+      allow create: if request.resource.data.keys().hasOnly([
+        'name','phone','orderType','address','landmark','instructions','cart','message','status','createdAt'
+      ])
+      && validName(request.resource.data.name)
+      && validPhone(request.resource.data.phone)
+      && request.resource.data.orderType in ['Home Delivery','Takeaway / Pickup']
+      && request.resource.data.address is string && request.resource.data.address.size() <= 300
+      && request.resource.data.landmark is string && request.resource.data.landmark.size() <= 120
+      && request.resource.data.instructions is string && request.resource.data.instructions.size() <= 300
+      && request.resource.data.message is string && request.resource.data.message.size() <= 4000
+      && request.resource.data.cart is list && request.resource.data.cart.size() >= 1 && request.resource.data.cart.size() <= 40
+      && request.resource.data.status == 'new'
+      && request.resource.data.createdAt == request.time;
+      allow read: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['new','contacted','confirmed','completed','cancelled'];
+      allow delete: if isAdmin();
+    }
+
+    match /partyEnquiries/{enquiryId} {
+      allow create: if request.resource.data.keys().hasOnly([
+        'name','phone','type','date','guests','needs','message','status','createdAt'
+      ])
+      && validName(request.resource.data.name)
+      && validPhone(request.resource.data.phone)
+      && request.resource.data.type is string && request.resource.data.type.size() <= 80
+      && request.resource.data.date is string && request.resource.data.date.matches('^\\d{4}-\\d{2}-\\d{2}$')
+      && request.resource.data.guests is string && request.resource.data.guests.size() <= 20
+      && request.resource.data.needs is string && request.resource.data.needs.size() <= 1000
+      && request.resource.data.message is string && request.resource.data.message.size() <= 4000
+      && request.resource.data.status == 'new'
+      && request.resource.data.createdAt == request.time;
+      allow read: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['new','contacted','confirmed','completed','cancelled'];
+      allow delete: if isAdmin();
+    }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}); }
     function validName(value) { return value is string && value.size() >= 1 && value.size() <= 80; }
 
     match /orderRequests/{requestId} {
