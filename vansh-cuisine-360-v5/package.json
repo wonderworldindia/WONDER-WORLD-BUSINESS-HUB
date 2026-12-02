@@ -1,0 +1,9 @@
+{
+  "name": "vansh-cuisine-360-v5",
+  "version": "5.0.0-dev.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

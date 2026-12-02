@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; img-src 'self' data:; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin"><title>VANSH 360 V5 — Owner Dashboard</title>
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./admin.css">
+<script type="module" src="./admin.js"></script>
+</head>
+<body class="admin-page">
+<main class="admin-shell">
+<a href="./index.html" class="admin-back">← Back to customer website</a>
+<header class="admin-header"><p class="eyebrow">VANSH CUISINE 360 · V5</p><h1>Owner Dashboard</h1><p>Private restaurant operations portal</p></header>
+<section id="configNotice" class="admin-notice" hidden>Firebase is not configured yet. Add your Firebase Web App settings to <code>firebase-config.js</code>, publish the Firebase rules, and reload this page.</section>
+<section id="loginPanel" class="admin-panel">
+<h2>Owner sign in</h2><form id="loginForm">
+<label for="email">Owner email</label><input id="email" type="email" autocomplete="username" required>
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+<button type="submit" class="admin-button">Sign in securely</button>
+</form><p id="loginStatus" role="status" aria-live="polite"></p>
+</section>
+<section id="dashboard" hidden>
+<div class="admin-toolbar"><p id="signedInAs"></p><button id="logoutBtn" class="admin-button secondary">Sign out</button></div>
+<div class="admin-stats"><article><span>Order requests</span><strong id="orderCount">0</strong></article><article><span>Party enquiries</span><strong id="partyCount">0</strong></article></div>
+<section class="admin-panel"><h2>Order requests</h2><div id="ordersList" class="admin-list"></div></section>
+<section class="admin-panel"><h2>Party enquiries</h2><div id="partiesList" class="admin-list"></div></section>
+<p id="dashboardStatus" role="status" aria-live="polite"></p>
+</section>
+<footer class="admin-footer">Customer requests are enquiries only. Orders are not confirmed until the restaurant confirms them.</footer>
+</main></body></html>
