@@ -1,0 +1,26 @@
+name: VANSH CUISINE 360 V5 checks
+
+on:
+  push:
+    branches:
+      - v5-development
+  pull_request:
+    branches:
+      - main
+      - v5-development
+
+jobs:
+  smoke-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: vansh-cuisine-360-v5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run V5 smoke tests
+        run: npm test
