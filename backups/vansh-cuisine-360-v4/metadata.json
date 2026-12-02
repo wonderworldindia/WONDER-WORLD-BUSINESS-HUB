@@ -1,0 +1,8 @@
+{
+  "name": "Remix Vansh Cuisine 360 Modernized",
+  "description": "A premium, modern visual upgrade for the Vansh Cuisine 360 restaurant PWA, featuring enhanced design and responsive performance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
