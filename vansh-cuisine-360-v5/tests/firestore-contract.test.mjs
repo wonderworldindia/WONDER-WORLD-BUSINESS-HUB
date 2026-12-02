@@ -22,7 +22,7 @@ function functionBody(source, name) {
 test('order request payload matches Firestore allow-list and validation', () => {
   const body = functionBody(rules, 'validOrderCreate');
   for (const field of ['name','phone','orderType','address','landmark','instructions','cart','message','status','createdAt']) {
-    assert.match(body, new RegExp(`'\\${field}'`), `Rules must include ${field}`);
+    assert.match(body, new RegExp("'" + field + "'"), `Rules must include ${field}`);
     assert.match(data, new RegExp(`${field}:`), `Client payload must send ${field}`);
   }
   assert.match(body, /data\.status == 'new'/);
