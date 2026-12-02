@@ -22,5 +22,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Run V5 smoke tests
+      - name: Set up Java for Firestore Emulator
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install dependencies
+        run: npm install
+      - name: Run V5 source-contract tests
         run: npm test
+      - name: Run Firestore Emulator security tests
+        run: npm run test:emulator
