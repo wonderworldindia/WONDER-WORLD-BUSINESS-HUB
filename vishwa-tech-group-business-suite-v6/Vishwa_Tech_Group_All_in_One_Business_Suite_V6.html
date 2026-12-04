@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101d55">
-<title>Vishwa Tech Group – All-in-One Business Suite V6</title>
+<title>Vishwa Tech Group – All-in-One Business Suite V7 Master</title>
 <style>
 :root{
   --navy:#101d55;--blue:#2458d3;--purple:#6427b8;--indigo:#3b389c;
@@ -219,6 +219,7 @@ tr:last-child td{border-bottom:0}
       <button data-view="partners" data-i18n="nav_part">Partners</button>
       <button data-view="commission" data-i18n="nav_comm">Commission</button>
       <button data-view="quotation" data-i18n="nav_quot">Quotation Builder</button>
+      <button data-view="versions">Version Center</button>
       <button data-view="backup" data-i18n="nav_set">Firebase & Backup</button>
     </nav>
 
@@ -435,6 +436,45 @@ tr:last-child td{border-bottom:0}
       </div>
     </section>
 
+    <!-- VIEW: MASTER VERSION CENTER -->
+    <section id="view-versions" class="view">
+      <div class="panel">
+        <div class="row" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div><span class="tag green">V7 MASTER EDITION</span><h2 style="margin:8px 0 4px">All Versions – One Business Suite</h2>
+          <p class="muted">V3, V4, V5 and V6 capabilities are consolidated in this master workspace. Existing business records remain in the same database.</p></div>
+          <button class="btn primary" onclick="showView('dashboard')">Open Main Dashboard</button>
+        </div>
+        <div class="cardgrid" style="margin-top:14px">
+          <div class="mini"><small>V3 · Core Business</small><b>CRM + Orders</b><p class="muted">Quotation calculator, customer CRM, partner management, order tracking, commission history, referral IDs, WhatsApp quotes and backup/restore.</p></div>
+          <div class="mini"><small>V4 · Growth Tools</small><b>Leads + Follow-ups</b><p class="muted">Lead pipeline, follow-up tracker, lead conversion and CSV exports, while retaining V3 business modules.</p></div>
+          <div class="mini"><small>V5 · Partner Suite</small><b>Partner Dashboard</b><p class="muted">Partner-wise dashboard, commission statements, referral invites, due/paid tracking, lead management, quotation builder and backup/restore.</p></div>
+          <div class="mini"><small>V6 · Cloud Edition</small><b>Firebase Ready</b><p class="muted">Firebase authentication setup, Firestore sync and migration, role-based Admin/Partner access, cloud security rules and V5 snapshot preservation.</p></div>
+          <div class="mini"><small>V7 · Master Edition</small><b>Unified Workspace</b><p class="muted">One navigation, one shared business database, consolidated version history and clear legacy backup guidance.</p></div>
+        </div>
+      </div>
+      <div class="split">
+        <div class="panel">
+          <h2>Integrated Modules</h2>
+          <ul class="muted">
+            <li>Dashboard & business analytics</li><li>Lead pipeline, follow-ups and conversion</li>
+            <li>Customer CRM and order/payment tracking</li><li>Partner referral network and partner portal</li>
+            <li>Commission calculation, statements and payout tracking</li><li>Quotation builder, calculator and WhatsApp sharing</li>
+            <li>CSV exports, JSON backup/restore and V5 snapshot</li><li>Firebase setup, cloud sync and local-to-cloud migration</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2>Upgrade & Data Safety</h2>
+          <p class="muted">This upgrade keeps the existing V6 data model and adds a version center. It does not silently erase or overwrite local records. Download a JSON backup before migration or major changes.</p>
+          <div class="actions">
+            <button class="btn primary" onclick="downloadBackup()">Download Current JSON Backup</button>
+            <button class="btn" onclick="downloadV5Snapshot()">Download Preserved V5 Snapshot</button>
+            <button class="btn" onclick="showView('backup')">Open Firebase & Backup</button>
+          </div>
+          <p class="muted" style="margin-top:12px">Security note: Local Mode is for preview/testing only. Use Firebase Authentication and properly deployed Firestore rules before storing real customer or partner data online.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- VIEW: FIREBASE, SETTINGS & BACKUP -->
     <section id="view-backup" class="view">
       <div class="split">
@@ -456,7 +496,7 @@ tr:last-child td{border-bottom:0}
           <h2>Data Backup & Restore (JSON / CSV)</h2>
           <p class="muted">Automatic V5 backup is preserved in browser storage. Download external backups regularly.</p>
           <div class="actions">
-            <button class="btn primary" onclick="downloadBackup()">Download V6 JSON Backup</button>
+            <button class="btn primary" onclick="downloadBackup()">Download V7 Master JSON Backup</button>
             <button class="btn" onclick="downloadV5Snapshot()">Download Preserved V5 Backup</button>
             <button class="btn" onclick="document.getElementById('restoreFile').click()">Restore JSON Backup</button>
             <input id="restoreFile" type="file" accept=".json,application/json" class="hide">
