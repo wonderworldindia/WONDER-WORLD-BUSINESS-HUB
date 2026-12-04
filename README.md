@@ -30,3 +30,9 @@ This version prepares order and party enquiry messages in WhatsApp. It does not 
 ## Source organization
 
 The restaurant's source files are kept inside `businesses/vansh-cuisine-360/`. The repository root is reserved for the business hub landing page and repository documentation.
+
+## Vishwa Tech Group Business Suite V6
+
+- Standalone CRM and partner management application: [`Vishwa_Tech_Group_All_in_One_Business_Suite_V6.html`](./vishwa-tech-group-business-suite-v6/Vishwa_Tech_Group_All_in_One_Business_Suite_V6.html)
+- Firebase rules and setup guide are included in the same folder.
+- Review `README_SETUP.md` before configuring Firebase. Do not use the local PIN fallback for production or put service-account secrets in the browser.
