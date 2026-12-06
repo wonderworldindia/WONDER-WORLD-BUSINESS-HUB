@@ -1,0 +1,2387 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>मथुरिया राजपूत ढ़ाबा | Mathuriya Rajput Dhaba - Digital Menu & WhatsApp Order</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-dark: #172554;
+            --secondary: #5b21b6;
+            --accent: #f59e0b;
+            --bg-page: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-surface: #e2e8f0;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border-color: #cbd5e1;
+            --hero-gradient: linear-gradient(135deg, #1e3a8a 0%, #5b21b6 100%);
+            --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.1);
+            --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.18);
+            --radius-md: 12px;
+            --radius-lg: 18px;
+            --radius-xl: 24px;
+        }
+
+        [data-theme="dhaba"] {
+            --primary: #9a3412;
+            --primary-dark: #7c2d12;
+            --secondary: #d97706;
+            --accent: #b45309;
+            --bg-page: #fffbeb;
+            --bg-card: #ffffff;
+            --bg-surface: #fef3c7;
+            --text-primary: #451a03;
+            --text-secondary: #78350f;
+            --border-color: #fde68a;
+            --hero-gradient: linear-gradient(135deg, #9a3412 0%, #d97706 100%);
+        }
+
+        [data-theme="emerald"] {
+            --primary: #065f46;
+            --primary-dark: #064e3b;
+            --secondary: #059669;
+            --accent: #d97706;
+            --bg-page: #ecfdf5;
+            --bg-card: #ffffff;
+            --bg-surface: #d1fae5;
+            --text-primary: #022c22;
+            --text-secondary: #065f46;
+            --border-color: #a7f3d0;
+            --hero-gradient: linear-gradient(135deg, #065f46 0%, #059669 100%);
+        }
+
+        [data-theme="dark"] {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --accent: #fbbf24;
+            --bg-page: #0f172a;
+            --bg-card: #1e293b;
+            --bg-surface: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --border-color: #475569;
+            --hero-gradient: linear-gradient(135deg, #0f172a 0%, #312e81 100%);
+        }
+
+        [data-theme="ivory"] {
+            --primary: #7c2d12;
+            --primary-dark: #431407;
+            --secondary: #b45309;
+            --accent: #047857;
+            --bg-page: #fafaf9;
+            --bg-card: #ffffff;
+            --bg-surface: #f5f5f4;
+            --text-primary: #1c1917;
+            --text-secondary: #57534e;
+            --border-color: #e7e5e4;
+            --hero-gradient: linear-gradient(135deg, #7c2d12 0%, #b45309 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.5;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button, input, textarea, select, a {
+            font-family: inherit;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Header & Hero */
+        .hero-header {
+            background: var(--hero-gradient);
+            color: #ffffff;
+            padding: 16px 16px 24px;
+            border-bottom-left-radius: 26px;
+            border-bottom-right-radius: 26px;
+            box-shadow: var(--shadow-md);
+            position: relative;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .top-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 13px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+
+        .pill-btn:active {
+            transform: scale(0.97);
+        }
+
+        .pill-wa {
+            background: #25D366;
+            color: #ffffff;
+            border-color: #1ebe5d;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 3px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.85);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .lang-btn.active {
+            background: #ffffff;
+            color: var(--primary);
+        }
+
+        .theme-bar {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(0, 0, 0, 0.22);
+            padding: 5px 10px;
+            border-radius: 999px;
+        }
+
+        .theme-label {
+            font-size: 11px;
+            font-weight: 700;
+            opacity: 0.9;
+        }
+
+        .theme-dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .theme-dot.active {
+            transform: scale(1.2);
+            border-color: #ffffff;
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45);
+        }
+
+        .brand-box {
+            text-align: center;
+            padding: 6px 4px;
+        }
+
+        .memorial-tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.16);
+            padding: 4px 14px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+            letter-spacing: 0.2px;
+        }
+
+        .dhaba-title {
+            font-size: clamp(26px, 5vw, 40px);
+            font-weight: 900;
+            letter-spacing: -0.3px;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+        }
+
+        .dhaba-subtitle {
+            font-size: clamp(14px, 2.8vw, 17px);
+            font-weight: 600;
+            opacity: 0.95;
+            margin-top: 4px;
+        }
+
+        .notice-strip {
+            margin: 12px auto 0;
+            max-width: 540px;
+            background: rgba(254, 243, 199, 0.96);
+            color: #78350f;
+            padding: 7px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Main Content */
+        .main-wrap {
+            padding: 16px 14px 110px;
+        }
+
+        /* 3-Card HD Feast Showcase */
+        .showcase-section {
+            margin-bottom: 18px;
+        }
+
+        .section-heading {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--text-primary);
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        @media (max-width: 720px) {
+            .showcase-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .showcase-card {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            height: 136px;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            border: 2px solid transparent;
+            transition: transform 0.18s ease, border-color 0.18s ease;
+            background: #1e293b;
+        }
+
+        .showcase-card:hover, .showcase-card.active {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+        }
+
+        .showcase-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.76);
+        }
+
+        .showcase-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.84) 10%, rgba(0, 0, 0, 0.15) 90%);
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            color: #ffffff;
+        }
+
+        .showcase-badge {
+            display: inline-block;
+            width: fit-content;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            background: var(--accent);
+            color: #1c1917;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-bottom: 4px;
+        }
+
+        .showcase-title {
+            font-size: 15px;
+            font-weight: 800;
+            line-height: 1.25;
+        }
+
+        .showcase-sub {
+            font-size: 11px;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+
+        /* Sticky Search & Category Filters */
+        .filter-sticky {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: var(--bg-page);
+            padding: 10px 0 12px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 16px;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 42px 12px 40px;
+            border-radius: 14px;
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 15px;
+            outline: none;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            opacity: 0.65;
+        }
+
+        .clear-search-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            border: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: none;
+        }
+
+        .cat-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+
+        .cat-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-pill {
+            white-space: nowrap;
+            padding: 8px 15px;
+            border-radius: 999px;
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .cat-pill.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 4px 10px rgba(30, 58, 138, 0.25);
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 14px;
+        }
+
+        .dish-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .dish-img-wrap {
+            position: relative;
+            width: 100%;
+            height: 168px;
+            background: var(--bg-surface);
+            cursor: zoom-in;
+            overflow: hidden;
+        }
+
+        .dish-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .dish-card:hover .dish-img {
+            transform: scale(1.04);
+        }
+
+        .veg-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 22px;
+            height: 22px;
+            background: #ffffff;
+            border: 2px solid #16a34a;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .veg-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #16a34a;
+        }
+
+        .special-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 999px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        .zoom-hint {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(15, 23, 42, 0.72);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 9px;
+            border-radius: 999px;
+            backdrop-filter: blur(4px);
+        }
+
+        .dish-body {
+            padding: 13px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .dish-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .dish-name-main {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.25;
+        }
+
+        .dish-name-sub {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .variant-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .variant-btn {
+            flex: 1;
+            min-width: 96px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.15s ease;
+        }
+
+        .variant-btn.selected {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .action-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 4px;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .active-price {
+            font-size: 19px;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        [data-theme="dark"] .active-price {
+            color: #fbbf24;
+        }
+
+        .add-btn {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 3px 10px rgba(30, 58, 138, 0.22);
+        }
+
+        .add-btn:active {
+            transform: scale(0.96);
+        }
+
+        .stepper-box {
+            display: inline-flex;
+            align-items: center;
+            background: var(--primary);
+            color: #ffffff;
+            border-radius: 11px;
+            overflow: hidden;
+        }
+
+        .step-btn {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            width: 34px;
+            height: 36px;
+            font-size: 18px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .step-count {
+            min-width: 28px;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        /* Floating Bottom Cart Bar */
+        .floating-cart-bar {
+            position: fixed;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 24px);
+            max-width: 680px;
+            background: var(--hero-gradient);
+            color: #ffffff;
+            padding: 12px 16px;
+            border-radius: 18px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            z-index: 50;
+            cursor: pointer;
+        }
+
+        .floating-cart-bar.hidden {
+            display: none;
+        }
+
+        .cart-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cart-badge {
+            background: #ffffff;
+            color: var(--primary);
+            font-weight: 900;
+            font-size: 15px;
+            min-width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 8px;
+        }
+
+        .cart-bar-btn {
+            background: #25D366;
+            color: #ffffff;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Modals & Drawer */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.68);
+            backdrop-filter: blur(4px);
+            z-index: 80;
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-backdrop.center-align {
+            align-items: center;
+            padding: 16px;
+        }
+
+        .cart-drawer {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            width: 100%;
+            max-width: 680px;
+            max-height: 92vh;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        @media (min-width: 720px) {
+            .modal-backdrop:not(.center-align) {
+                align-items: center;
+                padding: 16px;
+            }
+            .cart-drawer {
+                border-radius: 24px;
+            }
+        }
+
+        .drawer-header {
+            padding: 14px 18px;
+            background: var(--hero-gradient);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .drawer-title {
+            font-size: 18px;
+            font-weight: 900;
+        }
+
+        .close-modal-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #ffffff;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .drawer-body {
+            padding: 16px;
+            overflow-y: auto;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .cart-item-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: var(--bg-surface);
+            border-radius: 14px;
+        }
+
+        .cart-item-thumb {
+            width: 52px;
+            height: 52px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .cart-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cart-item-name {
+            font-size: 14px;
+            font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cart-item-meta {
+            font-size: 12px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        .mini-badge {
+            background: var(--primary);
+            color: #ffffff;
+            padding: 1px 7px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .mini-stepper {
+            display: inline-flex;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 9px;
+        }
+
+        .mini-step-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-primary);
+            width: 28px;
+            height: 30px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .mini-step-val {
+            min-width: 22px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .form-card {
+            background: var(--bg-surface);
+            padding: 14px;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .form-label {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .segmented-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+
+        .segmented-row-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .seg-btn {
+            padding: 9px 8px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .seg-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 520px) {
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+        }
+
+        .summary-strip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 14px;
+            background: var(--bg-card);
+            border: 1.5px solid var(--primary);
+            border-radius: 12px;
+            font-weight: 800;
+        }
+
+        .drawer-footer {
+            padding: 12px 16px 16px;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .wa-submit-btn {
+            width: 100%;
+            padding: 13px 14px;
+            border-radius: 13px;
+            background: #25D366;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+            text-align: center;
+        }
+
+        .wa-submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;            gap: 8px;
+        }
+
+        @media (max-width: 480px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .copy-submit-btn {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 13px;
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            border: 1.5px solid var(--border-color);
+            font-size: 14px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .fallback-panel {
+            background: var(--bg-surface);
+            border: 1px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 10px;
+            font-size: 12px;
+        }
+
+        .fallback-links-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 6px 0;
+        }
+
+        .fallback-wa-link {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 11px;
+            border-radius: 8px;
+            background: #25D366;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .fallback-textarea {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            padding: 8px;
+            font-size: 11px;
+            resize: none;
+        }
+
+        /* Lightbox Modal */
+        .lightbox-card {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border-radius: 22px;
+            max-width: 460px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .lightbox-img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+            background: var(--bg-surface);
+        }
+
+        .lightbox-body {
+            padding: 16px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(15, 23, 42, 0.75);
+            color: #ffffff;
+            border: none;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: #0f172a;
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: var(--shadow-lg);
+            z-index: 120;
+            transition: transform 0.25s ease;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 36px 16px;
+            background: var(--bg-card);
+            border-radius: 18px;
+            border: 1px dashed var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .footer-info {
+            text-align: center;
+            padding: 24px 12px 8px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <div id="toastNotification" class="toast"></div>
+
+    <!-- Header & Branding -->
+    <header class="hero-header">
+        <div class="container">
+            <div class="top-bar">
+                <div class="top-actions">
+                    <a id="headerQuickWaLink" href="https://wa.me/916398944459?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%AE%E0%A4%A5%E0%A5%81%E0%A4%B0%E0%A4%BF%E0%A4%AF%E0%A4%BE%20%E0%A4%B0%E0%A4%BE%E0%A4%9C%E0%A4%AA%E0%A5%82%E0%A4%A4%20%E0%A4%A2%E0%A4%BC%E0%A4%BE%E0%A4%AC%E0%A4%BE%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%91%E0%A4%B0%E0%A5%8D%E0%A4%A1%E0%A4%B0%20%E0%A4%95%E0%A4%B0%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="pill-btn pill-wa">
+                        <span>💬</span>
+                        <span>WA 6398944459</span>
+                    </a>
+                    <a href="tel:9720517246" class="pill-btn">
+                        <span>📞</span>
+                        <span>9720517246</span>
+                    </a>
+                </div>
+
+                <div class="top-actions">
+                    <div class="theme-bar" aria-label="Theme Switcher">
+                        <span class="theme-label" data-i18n="themeLabel">थीम:</span>
+                        <button type="button" onclick="setTheme('royal')" id="theme-royal" class="theme-dot active" style="background: linear-gradient(135deg, #1e3a8a, #5b21b6);" title="Royal Blue & Purple"></button>
+                        <button type="button" onclick="setTheme('dhaba')" id="theme-dhaba" class="theme-dot" style="background: linear-gradient(135deg, #9a3412, #d97706);" title="Dhaba Saffron & Gold"></button>
+                        <button type="button" onclick="setTheme('emerald')" id="theme-emerald" class="theme-dot" style="background: linear-gradient(135deg, #065f46, #059669);" title="Emerald Forest"></button>
+                        <button type="button" onclick="setTheme('dark')" id="theme-dark" class="theme-dot" style="background: linear-gradient(135deg, #0f172a, #6366f1);" title="Midnight Dark"></button>
+                        <button type="button" onclick="setTheme('ivory')" id="theme-ivory" class="theme-dot" style="background: linear-gradient(135deg, #7c2d12, #fafaf9);" title="Warm Ivory"></button>
+                    </div>
+
+                    <div class="lang-switch" role="group" aria-label="Language Toggle">
+                        <button type="button" onclick="setLanguage('hi')" id="lang-btn-hi" class="lang-btn active">हिंदी</button>
+                        <button type="button" onclick="setLanguage('en')" id="lang-btn-en" class="lang-btn">English</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="brand-box">
+                <div class="memorial-tag" data-i18n="memorialTag">स्व. श्री राजपाल सिंह | प्रो. अर्जुन सिंह</div>
+                <h1 class="dhaba-title" data-i18n="dhabaTitle">मथुरिया राजपूत ढ़ाबा</h1>
+                <p class="dhaba-subtitle" data-i18n="dhabaSubtitle">शुद्ध देसी स्वाद • ताज़ा भोजन • त्वरित WhatsApp ऑर्डर</p>
+                <div class="notice-strip">
+                    <span>⚠️</span>
+                    <span data-i18n="noticeText">अपने सामान की स्वयं रक्षा करें।</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container main-wrap">
+        <!-- 3-Card HD Dhaba Feast Showcase -->
+        <section class="showcase-section" aria-label="Special Feast Categories">
+            <div class="section-heading">
+                <span data-i18n="showcaseHeading">🍽️ स्पेशल ढ़ाबा थाली व मेन्यू झलक</span>
+                <span style="font-size: 12px; color: var(--text-secondary);" data-i18n="tapToFilter">फ़िल्टर करने के लिए टैप करें</span>
+            </div>
+            <div class="showcase-grid">
+                <div class="showcase-card" id="showcase-paneer" onclick="selectCategoryFromShowcase('paneer')">
+                    <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=800&q=85" referrerpolicy="no-referrer" alt="Paneer Specials" onerror="this.onerror=null; this.src=createHdDishSvg('शाही पनीर स्पेशल', 'Paneer Specials', 'paneer', 1);">
+                    <div class="showcase-overlay">
+                        <span class="showcase-badge" data-i18n="badgeSpecial">स्पेशल</span>
+                        <div class="showcase-title" data-i18n="show1Title">शाही पनीर व स्पेशल थाली</div>
+                        <div class="showcase-sub" data-i18n="show1Sub">शाही पनीर, कढ़ाई पनीर, मलाई कोफ़्ता, दाल मखनी</div>
+                    </div>
+                </div>
+
+                <div class="showcase-card" id="showcase-dal-sabzi" onclick="selectCategoryFromShowcase('dal-sabzi')">
+                    <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=85" referrerpolicy="no-referrer" alt="Dal Sabzi Rice" onerror="this.onerror=null; this.src=createHdDishSvg('दाल, सब्ज़ी व चावल', 'Dal Sabzi Rice', 'dal-sabzi', 4);">
+                    <div class="showcase-overlay">
+                        <span class="showcase-badge" data-i18n="badgeDesi">देसी तड़का</span>
+                        <div class="showcase-title" data-i18n="show2Title">दाल, सब्ज़ियाँ व चावल</div>
+                        <div class="showcase-sub" data-i18n="show2Sub">दाल तड़का, सेव भाजी, कढ़ी पकौड़ा, दम आलू, जीरा चावल</div>
+                    </div>
+                </div>
+
+                <div class="showcase-card" id="showcase-roti" onclick="selectCategoryFromShowcase('roti')">
+                    <img src="https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=800&q=85" referrerpolicy="no-referrer" alt="Roti Paratha Butter" onerror="this.onerror=null; this.src=createHdDishSvg('तन्दूरी रोटी व पराठा', 'Roti & Paratha', 'roti', 24);">
+                    <div class="showcase-overlay">
+                        <span class="showcase-badge" data-i18n="badgeTandoor">गरमा-गरम तन्दूर</span>
+                        <div class="showcase-title" data-i18n="show3Title">तन्दूरी रोटी, पराठा व बटर</div>
+                        <div class="showcase-sub" data-i18n="show3Sub">सादा/बटर रोटी, मिस्सी रोटी, तन्दूरी व पनीर पराठा</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sticky Search & Category Tabs -->
+        <div class="filter-sticky">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" class="search-input" oninput="handleSearchInput()" placeholder="डिश खोजें... (जैसे: शाही पनीर, दाल तड़का, बटर रोटी)">
+                <button type="button" id="clearSearchBtn" class="clear-search-btn" onclick="clearSearch()">✕</button>
+            </div>
+
+            <div class="cat-tabs" role="tablist">
+                <button type="button" class="cat-pill active" id="cat-all" onclick="setCategory('all')" data-i18n="catAll">सभी (32)</button>
+                <button type="button" class="cat-pill" id="cat-paneer" onclick="setCategory('paneer')" data-i18n="catPaneer">पनीर व स्पेशल</button>
+                <button type="button" class="cat-pill" id="cat-dal-sabzi" onclick="setCategory('dal-sabzi')" data-i18n="catDalSabzi">दाल व सब्ज़ी</button>
+                <button type="button" class="cat-pill" id="cat-rice" onclick="setCategory('rice')" data-i18n="catRice">चावल</button>
+                <button type="button" class="cat-pill" id="cat-roti" onclick="setCategory('roti')" data-i18n="catRoti">रोटी, पराठा व बटर</button>
+            </div>
+        </div>
+
+        <!-- Menu Grid -->
+        <section id="menuGrid" class="menu-grid" aria-live="polite"></section>
+
+        <footer class="footer-info">
+            <p><strong data-i18n="dhabaTitle">मथुरिया राजपूत ढ़ाबा</strong> — <span data-i18n="memorialTag">स्व. श्री राजपाल सिंह | प्रो. अर्जुन सिंह</span></p>
+            <p style="margin-top: 4px;">WhatsApp &amp; Call: <strong>6398944459</strong>, <strong>9720517246</strong></p>
+        </footer>
+    </main>
+
+    <!-- Floating Bottom Cart Bar -->
+    <div id="floatingCartBar" class="floating-cart-bar hidden" onclick="openCartModal()">
+        <div class="cart-bar-left">
+            <div id="cartBadgeCount" class="cart-badge">0</div>
+            <div>
+                <div id="cartItemsSummaryText" style="font-size: 13px; font-weight: 700; opacity: 0.95;">0 आइटम चुने गए</div>
+                <div style="font-size: 18px; font-weight: 900;">₹<span id="cartTotalAmount">0</span></div>
+            </div>
+        </div>
+        <button type="button" class="cart-bar-btn">
+            <span data-i18n="viewOrderBtn">ऑर्डर देखें</span>
+            <span>→</span>
+        </button>
+    </div>
+
+    <!-- Cart & WhatsApp Order Drawer -->
+    <div id="cartModalBackdrop" class="modal-backdrop" onclick="handleBackdropClick(event, 'cartModalBackdrop')">
+        <div class="cart-drawer" onclick="event.stopPropagation()">
+            <div class="drawer-header">
+                <div>
+                    <div class="drawer-title" data-i18n="drawerTitle">🛒 आपका ऑर्डर (WhatsApp बिल)</div>
+                    <div style="font-size: 12px; opacity: 0.9;" data-i18n="dhabaTitle">मथुरिया राजपूत ढ़ाबा</div>
+                </div>
+                <button type="button" class="close-modal-btn" onclick="closeCartModal()">✕</button>
+            </div>
+
+            <div class="drawer-body">
+                <!-- Selected Items -->
+                <div id="cartItemsList" style="display: flex; flex-direction: column; gap: 8px;"></div>
+
+                <!-- Customer & Order Details -->
+                <div class="form-card">
+                    <div>
+                        <label class="form-label" data-i18n="orderTypeLabel">ऑर्डर का प्रकार चुनें:</label>
+                        <div class="segmented-row">
+                            <button type="button" id="otype-dinein" class="seg-btn active" onclick="setOrderType('Dine-in')" data-i18n="typeDineIn">टेबल पर (Dine-in)</button>
+                            <button type="button" id="otype-takeaway" class="seg-btn" onclick="setOrderType('Takeaway')" data-i18n="typeTakeaway">पैक कराएं (Takeaway)</button>
+                            <button type="button" id="otype-delivery" class="seg-btn" onclick="setOrderType('Home Delivery')" data-i18n="typeDelivery">होम डिलीवरी</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="form-label" data-i18n="targetPhoneLabel">ढ़ाबा WhatsApp नंबर चुनें:</label>
+                        <div class="segmented-row-2">
+                            <button type="button" id="phone-btn-2" class="seg-btn active" onclick="setTargetPhone('916398944459')">📱 6398944459 (Primary)</button>
+                            <button type="button" id="phone-btn-1" class="seg-btn" onclick="setTargetPhone('919720517246')">📱 9720517246</button>
+                        </div>
+                    </div>
+
+                    <div class="input-grid">
+                        <div>
+                            <label class="form-label" for="custName" data-i18n="custNameLabel">आपका नाम (Name):</label>
+                            <input type="text" id="custName" class="form-input" oninput="saveCustomerMeta()" placeholder="अपना नाम लिखें">
+                        </div>
+                        <div>
+                            <label class="form-label" for="custMobile" data-i18n="custMobileLabel">मोबाइल नंबर (Mobile):</label>
+                            <input type="tel" id="custMobile" class="form-input" oninput="saveCustomerMeta()" placeholder="10 अंकों का मोबाइल नंबर">
+                        </div>
+                    </div>
+
+                    <div class="input-grid">
+                        <div>
+                            <label class="form-label" for="custLocation" data-i18n="custLocLabel">टेबल नंबर / पता (Table / Address):</label>
+                            <input type="text" id="custLocation" class="form-input" oninput="saveCustomerMeta()" placeholder="जैसे: Table 4 या पता">
+                        </div>
+                        <div>
+                            <label class="form-label" for="custNotes" data-i18n="custNotesLabel">विशेष निर्देश (Notes):</label>
+                            <input type="text" id="custNotes" class="form-input" oninput="saveCustomerMeta()" placeholder="कम मिर्च, extra प्याज़ आदि">
+                        </div>
+                    </div>
+
+                    <div class="summary-strip">
+                        <span><span data-i18n="totalItemsText">कुल आइटम:</span> <span id="modalTotalQty">0</span></span>
+                        <span style="font-size: 18px; color: var(--primary);"><span data-i18n="grandTotalText">कुल राशि:</span> ₹<span id="modalGrandTotal">0</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="drawer-footer">
+                <!-- Primary Native Anchor Link for 6398944459 -->
+                <a id="waPrimary59Link" href="https://wa.me/916398944459" target="_blank" rel="noopener noreferrer" onclick="onNativeWhatsappClick('916398944459')" class="wa-submit-btn" style="background-color: #128C7E;">
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                    <span data-i18n="sendDirect59Btn">WhatsApp पर भेजें (6398944459)</span>
+                </a>
+
+                <div class="grid-2">
+                    <a id="waPrimaryLink" href="https://wa.me/916398944459" target="_blank" rel="noopener noreferrer" onclick="onNativeWhatsappClick()" class="wa-submit-btn">
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                        <span data-i18n="sendWhatsappBtn">चुने गए नंबर पर भेजें</span>
+                    </a>
+                    <button type="button" onclick="copyOrderMessageAction()" class="copy-submit-btn">
+                        <span>📋</span>
+                        <span id="copyOrderBtnText" data-i18n="copyOrderBtn">ऑर्डर कॉपी करें</span>
+                    </button>
+                </div>
+
+                <!-- Direct Fallback Links & Live Preview -->
+                <div class="fallback-panel">
+                    <p style="font-weight: 800; color: var(--primary);" data-i18n="fallbackTitle">WhatsApp लिंक तैयार है (सीधा खोलें या संदेश कॉपी करें):</p>
+                    <div class="fallback-links-row">
+                        <a id="directWaMeAnchor" href="https://wa.me/916398944459" target="_blank" rel="noopener noreferrer" class="fallback-wa-link">
+                            <span>wa.me पर खोलें →</span>
+                        </a>
+                        <a id="directApiWaAnchor" href="https://api.whatsapp.com/send?phone=916398944459" target="_blank" rel="noopener noreferrer" class="fallback-wa-link" style="background-color: #128C7E;">
+                            <span>Web/API खोलें →</span>
+                        </a>
+                        <a id="directAppSchemeAnchor" href="whatsapp://send?phone=916398944459" target="_blank" rel="noopener noreferrer" class="fallback-wa-link" style="background-color: #075E54;">
+                            <span>App खोलें →</span>
+                        </a>
+                    </div>
+                    <textarea id="fallbackMessagePreview" rows="4" readonly class="fallback-textarea"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full-Screen HD Image Zoom Lightbox Modal -->
+    <div id="lightboxBackdrop" class="modal-backdrop center-align" onclick="handleBackdropClick(event, 'lightboxBackdrop')">
+        <div class="lightbox-card" onclick="event.stopPropagation()">
+            <button type="button" class="lightbox-close" onclick="closeLightbox()">✕</button>
+            <img id="lightboxImg" src="" referrerpolicy="no-referrer" alt="Dish Preview" class="lightbox-img">
+            <div class="lightbox-body">
+                <div id="lightboxTitle" style="font-size: 20px; font-weight: 900;"></div>
+                <div id="lightboxSubtitle" style="font-size: 13px; color: var(--text-secondary); margin-bottom: 12px;"></div>
+                <div id="lightboxVariants" class="variant-row" style="margin-bottom: 12px;"></div>
+                <button type="button" id="lightboxAddBtn" class="wa-submit-btn" style="background: var(--primary);">
+                    <span>+</span>
+                    <span data-i18n="addToCartBtn">ऑर्डर में जोड़ें</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const MENU_ITEMS = [
+            // Paneer & Specials
+            {
+                id: 1,
+                category: 'paneer',
+                special: true,
+                nameHi: 'शाही पनीर',
+                nameEn: 'Shahi Paneer',
+                half: 120,
+                full: 180,
+                image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 2,
+                category: 'paneer',
+                special: false,
+                nameHi: 'मटर पनीर',
+                nameEn: 'Matar Paneer',
+                half: 120,
+                full: 160,
+                image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 3,
+                category: 'dal-sabzi',
+                special: false,
+                nameHi: 'सेव भाजी',
+                nameEn: 'Sev Bhaji',
+                half: 100,
+                full: 150,
+                image: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 4,
+                category: 'dal-sabzi',
+                special: false,
+                nameHi: 'दाल तड़का',
+                nameEn: 'Dal Tadka',
+                half: 80,
+                full: 130,
+                image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 5,
+                category: 'dal-sabzi',
+                special: false,
+                nameHi: 'चना मसाला',
+                nameEn: 'Chana Masala',
+                half: 100,
+                full: 140,
+                image: 'https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 6,
+                category: 'paneer',
+                special: true,
+                nameHi: 'कढ़ाई पनीर',
+                nameEn: 'Kadhai Paneer',
+                half: null,
+                full: 220,
+                image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 7,
+                category: 'paneer',
+                special: false,
+                nameHi: 'छोले पनीर',
+                nameEn: 'Chole Paneer',
+                half: 120,
+                full: 160,
+                image: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 8,
+                category: 'dal-sabzi',
+                special: false,
+                nameHi: 'अरहर दाल',
+                nameEn: 'Arhar Dal',
+                half: 70,
+                full: 120,
+                image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 9,
+                category: 'dal-sabzi',
+                special: false,
+                nameHi: 'उर्द राजमा',
+                nameEn: 'Urad Rajma',
+                half: 70,
+                full: 120,
+                image: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 10,
+                category: 'dal-sabzi',
+                special: false,
+                nameHi: 'आलू मटर',
+                nameEn: 'Aloo Matar',
+                half: 70,
+                full: 120,
+                image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 11,
+                category: 'dal-sabzi',
+                special: false,
+                nameHi: 'आलू छोले',
+                nameEn: 'Aloo Chole',
+                half: 70,
+                full: 120,
+                image: 'https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 12,
+                category: 'dal-sabzi',
+                special: false,
+                nameHi: 'सेव टमाटर',
+                nameEn: 'Sev Tamatar',
+                half: 100,
+                full: 120,
+                image: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 13,
+                category: 'paneer',
+                special: true,
+                nameHi: 'पनीर भुर्जी',
+                nameEn: 'Paneer Bhurji',
+                half: 160,
+                full: 220,
+                image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 14,
+                category: 'dal-sabzi',
+                special: false,
+                nameHi: 'आलू पालक',
+                nameEn: 'Aloo Palak',
+                half: 70,
+                full: 120,
+                image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 15,
+                category: 'paneer',
+                special: true,
+                nameHi: 'दाल मखनी',
+                nameEn: 'Dal Makhani',
+                half: 120,
+                full: 160,
+                image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 16,
+                category: 'dal-sabzi',
+                special: false,
+                nameHi: 'कढ़ी पकौड़ा',
+                nameEn: 'Kadi Pakoda',
+                half: 70,
+                full: 120,
+                image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 17,
+                category: 'paneer',
+                special: true,
+                nameHi: 'मलाई कोफ़्ता',
+                nameEn: 'Malai Kofta',
+                half: null,
+                full: 220,
+                image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 18,
+                category: 'paneer',
+                special: false,
+                nameHi: 'पालक पनीर',
+                nameEn: 'Palak Paneer',
+                half: 120,
+                full: 160,
+                image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 19,
+                category: 'dal-sabzi',
+                special: false,
+                nameHi: 'जीरा आलू',
+                nameEn: 'Jeera Aloo',
+                half: 90,
+                full: 120,
+                image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 20,
+                category: 'dal-sabzi',
+                special: false,
+                nameHi: 'आलू टमाटर',
+                nameEn: 'Aloo Tamatar',
+                half: 70,
+                full: 120,
+                image: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 21,
+                category: 'dal-sabzi',
+                special: false,
+                nameHi: 'दम आलू',
+                nameEn: 'Dum Aloo',
+                half: null,
+                full: 200,
+                image: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 22,
+                category: 'rice',
+                special: false,
+                nameHi: 'चावल फ्राई',
+                nameEn: 'Chawal Fry',
+                half: 60,
+                full: 100,
+                image: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 23,
+                category: 'rice',
+                special: false,
+                nameHi: 'सादा चावल',
+                nameEn: 'Sada Chawal',
+                half: 50,
+                full: 80,
+                image: 'https://images.unsplash.com/photo-1516684732162-798a0062be99?auto=format&fit=crop&w=700&q=85'
+            },
+            // Rotiyan, Parathe & Butter (9 items)
+            {
+                id: 24,
+                category: 'roti',
+                special: false,
+                nameHi: 'सादा रोटी',
+                nameEn: 'Sada Roti',
+                piece: 6,
+                image: 'https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 25,
+                category: 'roti',
+                special: false,
+                nameHi: 'बटर रोटी',
+                nameEn: 'Butter Roti',
+                piece: 8,
+                image: 'https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 26,
+                category: 'roti',
+                special: false,
+                nameHi: 'मिस्सी रोटी',
+                nameEn: 'Missi Roti',
+                piece: 20,
+                image: 'https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 27,
+                category: 'roti',
+                special: false,
+                nameHi: 'प्याज रोटी',
+                nameEn: 'Pyaz Roti',
+                piece: 10,
+                image: 'https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 28,
+                category: 'roti',
+                special: true,
+                nameHi: 'तन्दूरी पराठा',
+                nameEn: 'Tandoori Paratha',
+                piece: 80,
+                image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 29,
+                category: 'roti',
+                special: false,
+                nameHi: 'तवा पराठा',
+                nameEn: 'Tawa Paratha',
+                piece: 80,
+                image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 30,
+                category: 'roti',
+                special: false,
+                nameHi: 'अमूल बटर',
+                nameEn: 'Amul Butter',
+                piece: 20,
+                image: 'https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 31,
+                category: 'roti',
+                special: false,
+                nameHi: 'सादा बटर',
+                nameEn: 'Sada Butter',
+                piece: 10,
+                image: 'https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&w=700&q=85'
+            },
+            {
+                id: 32,
+                category: 'roti',
+                special: true,
+                nameHi: 'पनीर प्याज मिक्स पराठा',
+                nameEn: 'Paneer Pyaz Mix Paratha',
+                piece: 90,
+                image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=700&q=85'
+            }
+        ];
+
+        const I18N = {
+            hi: {
+                themeLabel: 'थीम:',
+                memorialTag: 'स्व. श्री राजपाल सिंह | प्रो. अर्जुन सिंह',
+                dhabaTitle: 'मथुरिया राजपूत ढ़ाबा',
+                dhabaSubtitle: 'शुद्ध देसी स्वाद • ताज़ा भोजन • त्वरित WhatsApp ऑर्डर',
+                noticeText: 'अपने सामान की स्वयं रक्षा करें।',
+                showcaseHeading: '🍽️ स्पेशल ढ़ाबा थाली व मेन्यू झलक',
+                tapToFilter: 'फ़िल्टर करने के लिए टैप करें',
+                badgeSpecial: 'स्पेशल',
+                badgeDesi: 'देसी तड़का',
+                badgeTandoor: 'गरमा-गरम तन्दूर',
+                show1Title: 'शाही पनीर व स्पेशल थाली',
+                show1Sub: 'शाही पनीर, कढ़ाई पनीर, मलाई कोफ़्ता, दाल मखनी',
+                show2Title: 'दाल, सब्ज़ियाँ व चावल',
+                show2Sub: 'दाल तड़का, सेव भाजी, कढ़ी पकौड़ा, दम आलू, जीरा चावल',
+                show3Title: 'तन्दूरी रोटी, पराठा व बटर',
+                show3Sub: 'सादा/बटर रोटी, मिस्सी रोटी, तन्दूरी व पनीर पराठा',
+                searchPlaceholder: 'डिश खोजें... (जैसे: शाही पनीर, दाल तड़का, बटर रोटी)',
+                catAll: 'सभी (32)',
+                catPaneer: 'पनीर व स्पेशल',
+                catDalSabzi: 'दाल व सब्ज़ी',
+                catRice: 'चावल',
+                catRoti: 'रोटी, पराठा व बटर',
+                half: 'हाफ़',
+                full: 'फ़ुल',
+                fullOnly: 'फ़ुल प्लेट',
+                perPiece: 'प्रति पीस',
+                addBtn: '+ जोड़ें',
+                addToCartBtn: 'ऑर्डर में जोड़ें',
+                zoomHint: '🔍 फोटो देखें',
+                viewOrderBtn: 'ऑर्डर देखें',
+                drawerTitle: '🛒 आपका ऑर्डर (WhatsApp बिल)',
+                emptyCartMsg: 'आपकी थाली अभी खाली है। कृपया मेन्यू से डिश चुनें।',
+                orderTypeLabel: 'ऑर्डर का प्रकार चुनें:',
+                typeDineIn: 'टेबल पर (Dine-in)',
+                typeTakeaway: 'पैक कराएं (Takeaway)',
+                typeDelivery: 'होम डिलीवरी',
+                targetPhoneLabel: 'ढ़ाबा WhatsApp नंबर चुनें:',
+                custNameLabel: 'आपका नाम (Name):',
+                custMobileLabel: 'मोबाइल नंबर (Mobile):',
+                custLocLabel: 'टेबल नंबर / पता (Table / Address):',
+                custNotesLabel: 'विशेष निर्देश (Notes):',
+                totalItemsText: 'कुल आइटम:',
+                grandTotalText: 'कुल राशि:',
+                sendDirect59Btn: 'WhatsApp पर भेजें (6398944459)',
+                sendWhatsappBtn: 'चुने गए नंबर पर भेजें',
+                copyOrderBtn: 'ऑर्डर कॉपी करें',
+                copiedText: 'कॉपी हो गया!',
+                fallbackTitle: 'WhatsApp लिंक तैयार है (सीधा खोलें या संदेश कॉपी करें):',
+                noResults: 'कोई डिश नहीं मिली। कृपया दूसरा नाम खोजें।'
+            },
+            en: {
+                themeLabel: 'Theme:',
+                memorialTag: 'Late Shri Rajpal Singh | Prop. Arjun Singh',
+                dhabaTitle: 'Mathuriya Rajput Dhaba',
+                dhabaSubtitle: 'Authentic Desi Taste • Fresh Food • Instant WhatsApp Order',
+                noticeText: 'Keep your belongings safe.',
+                showcaseHeading: '🍽️ Special Dhaba Thali & Menu Highlights',
+                tapToFilter: 'Tap to filter',
+                badgeSpecial: 'Special',
+                badgeDesi: 'Desi Tadka',
+                badgeTandoor: 'Hot Tandoor',
+                show1Title: 'Shahi Paneer & Special Thali',
+                show1Sub: 'Shahi Paneer, Kadhai Paneer, Malai Kofta, Dal Makhani',
+                show2Title: 'Dal, Sabzi & Rice',
+                show2Sub: 'Dal Tadka, Sev Bhaji, Kadi Pakoda, Dum Aloo, Jeera Rice',
+                show3Title: 'Tandoori Roti, Paratha & Butter',
+                show3Sub: 'Sada/Butter Roti, Missi Roti, Tandoori & Paneer Paratha',
+                searchPlaceholder: 'Search dishes... (e.g. Shahi Paneer, Dal Tadka, Butter Roti)',
+                catAll: 'All (32)',
+                catPaneer: 'Paneer & Specials',
+                catDalSabzi: 'Dal & Sabzi',
+                catRice: 'Rice',
+                catRoti: 'Roti, Paratha & Butter',
+                half: 'Half',
+                full: 'Full',
+                fullOnly: 'Full Plate',
+                perPiece: 'Per Piece',
+                addBtn: '+ Add',
+                addToCartBtn: 'Add to Order',
+                zoomHint: '🔍 View Photo',
+                viewOrderBtn: 'View Order',
+                drawerTitle: '🛒 Your Order (WhatsApp Bill)',
+                emptyCartMsg: 'Your plate is empty. Please add items from the menu.',
+                orderTypeLabel: 'Select Order Type:',
+                typeDineIn: 'Dine-in (Table)',
+                typeTakeaway: 'Takeaway (Pack)',
+                typeDelivery: 'Home Delivery',
+                targetPhoneLabel: 'Select Dhaba WhatsApp Number:',
+                custNameLabel: 'Your Name:',
+                custMobileLabel: 'Mobile Number:',
+                custLocLabel: 'Table No. / Address:',
+                custNotesLabel: 'Special Instructions (Notes):',
+                totalItemsText: 'Total Items:',
+                grandTotalText: 'Grand Total:',
+                sendDirect59Btn: 'Send on WhatsApp (6398944459)',
+                sendWhatsappBtn: 'Send to Selected Number',
+                copyOrderBtn: 'Copy Order',
+                copiedText: 'Copied!',
+                fallbackTitle: 'WhatsApp Link Ready (Open directly or copy message):',
+                noResults: 'No dishes found. Try searching another keyword.'
+            }
+        };
+
+        const state = {
+            lang: 'hi',
+            theme: 'royal',
+            category: 'all',
+            search: '',
+            selectedVariants: {},
+            cart: {},
+            orderType: 'Dine-in',
+            targetPhone: '916398944459',
+            customer: {
+                name: '',
+                mobile: '',
+                location: '',
+                notes: ''
+            },
+            lightboxItemId: null
+        };
+
+        function createHdDishSvg(titleHi, titleEn, category, id) {
+            const palettes = {
+                paneer: ['#9a3412', '#ea580c', '#fde68a'],
+                'dal-sabzi': ['#854d0e', '#ca8a04', '#fef08a'],
+                rice: ['#1e3a8a', '#3b82f6', '#ffffff'],
+                roti: ['#78350f', '#b45309', '#fef3c7']
+            };
+            const pal = palettes[category] || palettes.paneer;
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+                <defs>
+                    <linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="${pal[0]}"/>
+                        <stop offset="100%" stop-color="${pal[1]}"/>
+                    </linearGradient>
+                </defs>
+                <rect width="600" height="360" fill="url(#g${id})"/>
+                <circle cx="300" cy="175" r="105" fill="rgba(255,255,255,0.14)" stroke="${pal[2]}" stroke-width="4"/>
+                <circle cx="300" cy="175" r="78" fill="${pal[2]}" opacity="0.9"/>
+                <text x="300" y="170" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="bold" fill="${pal[0]}">${titleHi}</text>
+                <text x="300" y="198" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#334155">${titleEn}</text>
+                <text x="300" y="325" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ffffff">मथुरिया राजपूत ढ़ाबा</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        function normalizeIndianPhone(raw) {
+            const digits = String(raw || '').replace(/\D/g, '');
+            if (digits.length === 10) return '91' + digits;
+            if (digits.length === 12 && digits.startsWith('91')) return digits;
+            return '916398944459';
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toastNotification');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                el.classList.remove('show');
+            }, 2400);
+        }
+
+        function getDefaultVariant(item) {
+            if (item.piece !== undefined) return 'piece';
+            if (item.half !== null && item.half !== undefined) return 'full';
+            return 'full';
+        }
+
+        function getVariantPrice(item, variant) {
+            if (variant === 'piece') return item.piece;
+            if (variant === 'half') return item.half;
+            return item.full;
+        }
+
+        function setTheme(themeName) {
+            state.theme = themeName;
+            if (themeName === 'royal') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', themeName);
+            }
+            document.querySelectorAll('.theme-dot').forEach(dot => dot.classList.remove('active'));
+            const activeDot = document.getElementById('theme-' + themeName);
+            if (activeDot) activeDot.classList.add('active');
+            try {
+                localStorage.setItem('mrd_theme', themeName);
+            } catch (e) {}
+        }
+
+        function setLanguage(lang) {
+            state.lang = lang;
+            document.getElementById('lang-btn-hi').classList.toggle('active', lang === 'hi');
+            document.getElementById('lang-btn-en').classList.toggle('active', lang === 'en');
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (I18N[lang][key]) {
+                    el.textContent = I18N[lang][key];
+                }
+            });
+
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.placeholder = I18N[lang].searchPlaceholder;
+            }
+
+            renderMenu();
+            updateCartUI();
+            if (state.lightboxItemId) {
+                openLightbox(state.lightboxItemId);
+            }
+        }
+
+        function setCategory(cat) {
+            state.category = cat;
+            document.querySelectorAll('.cat-pill').forEach(btn => btn.classList.remove('active'));
+            const activeTab = document.getElementById('cat-' + cat);
+            if (activeTab) activeTab.classList.add('active');
+
+            document.querySelectorAll('.showcase-card').forEach(card => card.classList.remove('active'));
+            const activeShow = document.getElementById('showcase-' + cat);
+            if (activeShow) activeShow.classList.add('active');
+
+            renderMenu();
+        }
+
+        function selectCategoryFromShowcase(cat) {
+            setCategory(cat);
+            const filterEl = document.querySelector('.filter-sticky');
+            if (filterEl) {
+                filterEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function handleSearchInput() {
+            const val = document.getElementById('searchInput').value;
+            state.search = val.trim().toLowerCase();
+            document.getElementById('clearSearchBtn').style.display = val.length > 0 ? 'block' : 'none';
+            renderMenu();
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            state.search = '';
+            document.getElementById('clearSearchBtn').style.display = 'none';
+            renderMenu();
+        }
+
+        function selectDishVariant(itemId, variant) {
+            state.selectedVariants[itemId] = variant;
+            renderMenu();
+            if (state.lightboxItemId === itemId) {
+                openLightbox(itemId);
+            }
+        }
+
+        function addToCart(itemId, variant) {
+            const item = MENU_ITEMS.find(d => d.id === itemId);
+            if (!item) return;
+            const v = variant || state.selectedVariants[itemId] || getDefaultVariant(item);
+            const key = `${itemId}_${v}`;
+            state.cart[key] = (state.cart[key] || 0) + 1;
+            saveCartState();
+            renderMenu();
+            updateCartUI();
+            const title = state.lang === 'hi' ? item.nameHi : item.nameEn;
+            showToast(state.lang === 'hi' ? `${title} जोड़ा गया ✓` : `${title} added ✓`);
+        }
+
+        function changeQty(key, delta) {
+            if (!state.cart[key]) return;
+            state.cart[key] += delta;
+            if (state.cart[key] <= 0) {
+                delete state.cart[key];
+            }
+            saveCartState();
+            renderMenu();
+            updateCartUI();
+        }
+
+        function saveCartState() {
+            try {
+                localStorage.setItem('mrd_cart', JSON.stringify(state.cart));
+            } catch (e) {}
+        }
+
+        function renderMenu() {
+            const grid = document.getElementById('menuGrid');
+            const filtered = MENU_ITEMS.filter(item => {
+                const matchCat = state.category === 'all' || item.category === state.category;
+                const matchSearch = !state.search ||
+                    item.nameHi.toLowerCase().includes(state.search) ||
+                    item.nameEn.toLowerCase().includes(state.search);
+                return matchCat && matchSearch;            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="empty-state">${I18N[state.lang].noResults}</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => {
+                const activeVar = state.selectedVariants[item.id] || getDefaultVariant(item);
+                const price = getVariantPrice(item, activeVar);
+                const cartKey = `${item.id}_${activeVar}`;
+                const qty = state.cart[cartKey] || 0;
+                const primaryName = state.lang === 'hi' ? item.nameHi : item.nameEn;
+                const secondaryName = state.lang === 'hi' ? item.nameEn : item.nameHi;
+                const fallbackSvg = createHdDishSvg(item.nameHi, item.nameEn, item.category, item.id);
+
+                let variantControlsHtml = '';
+                if (item.piece !== undefined) {
+                    variantControlsHtml = `
+                        <button type="button" class="variant-btn selected" style="cursor: default;">
+                            <span>${I18N[state.lang].perPiece}</span>
+                            <span>₹${item.piece}</span>
+                        </button>
+                    `;
+                } else if (item.half !== null && item.half !== undefined) {
+                    variantControlsHtml = `
+                        <button type="button" class="variant-btn ${activeVar === 'half' ? 'selected' : ''}" onclick="selectDishVariant(${item.id}, 'half')">
+                            <span>${I18N[state.lang].half}</span>
+                            <span>₹${item.half}</span>
+                        </button>
+                        <button type="button" class="variant-btn ${activeVar === 'full' ? 'selected' : ''}" onclick="selectDishVariant(${item.id}, 'full')">
+                            <span>${I18N[state.lang].full}</span>
+                            <span>₹${item.full}</span>
+                        </button>
+                    `;
+                } else {
+                    variantControlsHtml = `
+                        <button type="button" class="variant-btn selected" style="cursor: default;">
+                            <span>${I18N[state.lang].fullOnly}</span>
+                            <span>₹${item.full}</span>
+                        </button>
+                    `;
+                }
+
+                const actionControlHtml = qty > 0
+                    ? `<div class="stepper-box">
+                           <button type="button" class="step-btn" onclick="changeQty('${cartKey}', -1)">−</button>
+                           <span class="step-count">${qty}</span>
+                           <button type="button" class="step-btn" onclick="changeQty('${cartKey}', 1)">+</button>
+                       </div>`
+                    : `<button type="button" class="add-btn" onclick="addToCart(${item.id}, '${activeVar}')">${I18N[state.lang].addBtn}</button>`;
+
+                return `
+                    <article class="dish-card">
+                        <div class="dish-img-wrap" onclick="openLightbox(${item.id})">
+                            <img src="${item.image}" referrerpolicy="no-referrer" alt="${primaryName}" class="dish-img" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSvg}';">
+                            <div class="veg-badge" title="Pure Veg"><div class="veg-dot"></div></div>
+                            ${item.special ? `<span class="special-badge">⭐ ${I18N[state.lang].badgeSpecial}</span>` : ''}
+                            <span class="zoom-hint">${I18N[state.lang].zoomHint}</span>
+                        </div>
+                        <div class="dish-body">
+                            <div>
+                                <div class="dish-title-row">
+                                    <div>
+                                        <h2 class="dish-name-main">${primaryName}</h2>
+                                        <div class="dish-name-sub">${secondaryName}</div>
+                                    </div>
+                                </div>
+                                <div class="variant-row">${variantControlsHtml}</div>
+                            </div>
+                            <div class="action-row">
+                                <span class="active-price">₹${price}</span>
+                                ${actionControlHtml}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function getCartEntries() {
+            const entries = [];
+            Object.keys(state.cart).forEach(key => {
+                const qty = state.cart[key];
+                if (!qty || qty <= 0) return;
+                const [idStr, variant] = key.split('_');
+                const item = MENU_ITEMS.find(d => d.id === Number(idStr));
+                if (!item) return;
+                const price = getVariantPrice(item, variant);
+                entries.push({ key, item, variant, price, qty });
+            });
+            return entries;
+        }
+
+        function buildOrderMessage() {
+            const entries = getCartEntries();
+            const isHi = state.lang === 'hi';
+            const lines = [];
+
+            lines.push(isHi ? '*नया ऑर्डर - मथुरिया राजपूत ढ़ाबा*' : '*New Order - Mathuriya Rajput Dhaba*');
+            lines.push('----------------------------');
+
+            const cName = (state.customer.name || '').trim() || (isHi ? 'ग्राहक' : 'Guest');
+            const cMob = (state.customer.mobile || '').trim();
+            const cLoc = (state.customer.location || '').trim();
+            const cNotes = (state.customer.notes || '').trim();
+
+            lines.push(`${isHi ? '*ग्राहक:*' : '*Customer:*'} ${cName}`);
+            if (cMob) {
+                lines.push(`${isHi ? '*मोबाइल:*' : '*Mobile:*'} ${cMob}`);
+            }
+            lines.push(`${isHi ? '*ऑर्डर टाइप:*' : '*Order Type:*'} ${state.orderType}${cLoc ? ` (${cLoc})` : ''}`);
+            if (cNotes) {
+                lines.push(`${isHi ? '*नोट:*' : '*Notes:*'} ${cNotes}`);
+            }
+
+            lines.push('----------------------------');
+
+            if (entries.length === 0) {
+                lines.push(isHi ? 'नमस्ते, मुझे भोजन ऑर्डर करना है।' : 'Hello, I would like to place a food order.');
+            } else {
+                let total = 0;
+                entries.forEach((e, idx) => {
+                    const dishTitle = isHi ? e.item.nameHi : e.item.nameEn;
+                    const vLabel = e.variant === 'half'
+                        ? (isHi ? ' (हाफ़)' : ' (Half)')
+                        : (e.variant === 'full' ? (isHi ? ' (फ़ुल)' : ' (Full)') : '');
+                    const sub = e.price * e.qty;
+                    total += sub;
+                    lines.push(`${idx + 1}. ${dishTitle}${vLabel} x ${e.qty} = ₹${sub}`);
+                });
+                lines.push('----------------------------');
+                lines.push(`${isHi ? '*कुल राशि:*' : '*Total Amount:*'} ₹${total}`);
+            }
+
+            return lines.join('\n');
+        }
+
+        function buildWhatsAppUrls(overridePhone) {
+            const cleanPhone = normalizeIndianPhone(overridePhone || state.targetPhone);
+            const encoded = encodeURIComponent(buildOrderMessage());
+            return {
+                phone: cleanPhone,
+                waMe: `https://wa.me/${cleanPhone}?text=${encoded}`,
+                apiWa: `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encoded}`,
+                appScheme: `whatsapp://send?phone=${cleanPhone}&text=${encoded}`
+            };
+        }
+
+        function syncLiveWhatsappLinks() {
+            const selectedUrls = buildWhatsAppUrls(state.targetPhone);
+            const direct59Urls = buildWhatsAppUrls('916398944459');
+            const msg = buildOrderMessage();
+
+            const waPrimary59 = document.getElementById('waPrimary59Link');
+            const waPrimarySelected = document.getElementById('waPrimaryLink');
+            const directWaMe = document.getElementById('directWaMeAnchor');
+            const directApiWa = document.getElementById('directApiWaAnchor');
+            const directAppScheme = document.getElementById('directAppSchemeAnchor');
+            const previewArea = document.getElementById('fallbackMessagePreview');
+
+            if (waPrimary59) waPrimary59.href = direct59Urls.waMe;
+            if (waPrimarySelected) waPrimarySelected.href = selectedUrls.waMe;
+            if (directWaMe) directWaMe.href = selectedUrls.waMe;
+            if (directApiWa) directApiWa.href = selectedUrls.apiWa;
+            if (directAppScheme) directAppScheme.href = selectedUrls.appScheme;
+            if (previewArea) previewArea.value = msg;
+        }
+
+        function onNativeWhatsappClick(forcePhone) {
+            if (forcePhone) {
+                setTargetPhone(forcePhone);
+            }
+            saveCustomerMeta();
+            syncLiveWhatsappLinks();
+            const activePhone = normalizeIndianPhone(forcePhone || state.targetPhone);
+            showToast(state.lang === 'hi'
+                ? `WhatsApp (${activePhone.slice(-10)}) खुल रहा है...`
+                : `Opening WhatsApp (${activePhone.slice(-10)})...`);
+        }
+
+        function updateCartUI() {
+            const entries = getCartEntries();
+            const totalQty = entries.reduce((sum, e) => sum + e.qty, 0);
+            const totalAmt = entries.reduce((sum, e) => sum + (e.price * e.qty), 0);
+
+            const floatingBar = document.getElementById('floatingCartBar');
+            if (totalQty > 0) {
+                floatingBar.classList.remove('hidden');
+                document.getElementById('cartBadgeCount').textContent = totalQty;
+                document.getElementById('cartTotalAmount').textContent = totalAmt;
+                document.getElementById('cartItemsSummaryText').textContent = state.lang === 'hi'
+                    ? `${totalQty} आइटम चुने गए`
+                    : `${totalQty} item${totalQty > 1 ? 's' : ''} selected`;
+            } else {
+                floatingBar.classList.add('hidden');
+            }
+
+            document.getElementById('modalTotalQty').textContent = totalQty;
+            document.getElementById('modalGrandTotal').textContent = totalAmt;
+
+            const listContainer = document.getElementById('cartItemsList');
+            if (entries.length === 0) {
+                listContainer.innerHTML = `<div style="text-align: center; padding: 24px 12px; color: var(--text-secondary); font-size: 13px; background: var(--bg-surface); border-radius: 14px;">${I18N[state.lang].emptyCartMsg}</div>`;
+            } else {
+                listContainer.innerHTML = entries.map(entry => {
+                    const name = state.lang === 'hi' ? entry.item.nameHi : entry.item.nameEn;
+                    const vBadge = entry.variant === 'half' ? I18N[state.lang].half : (entry.variant === 'full' ? I18N[state.lang].full : '1 Pc');
+                    const fallbackSvg = createHdDishSvg(entry.item.nameHi, entry.item.nameEn, entry.item.category, entry.item.id);
+                    return `
+                        <div class="cart-item-row">
+                            <img src="${entry.item.image}" referrerpolicy="no-referrer" alt="${name}" class="cart-item-thumb" onerror="this.onerror=null; this.src='${fallbackSvg}';">
+                            <div class="cart-item-info">
+                                <div class="cart-item-name">${name}</div>
+                                <div class="cart-item-meta">
+                                    <span class="mini-badge">${vBadge}</span>
+                                    <span>₹${entry.price} × ${entry.qty} = <strong>₹${entry.price * entry.qty}</strong></span>
+                                </div>
+                            </div>
+                            <div class="mini-stepper">
+                                <button type="button" onclick="changeQty('${entry.key}', -1)" class="mini-step-btn">−</button>
+                                <span class="mini-step-val">${entry.qty}</span>
+                                <button type="button" onclick="changeQty('${entry.key}', 1)" class="mini-step-btn">+</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            syncLiveWhatsappLinks();
+        }
+
+        function setOrderType(type) {
+            state.orderType = type;
+            document.getElementById('otype-dinein').classList.toggle('active', type === 'Dine-in');
+            document.getElementById('otype-takeaway').classList.toggle('active', type === 'Takeaway');
+            document.getElementById('otype-delivery').classList.toggle('active', type === 'Home Delivery');
+            saveCustomerMeta();
+        }
+
+        function setTargetPhone(phone) {
+            state.targetPhone = normalizeIndianPhone(phone);
+            document.getElementById('phone-btn-2').classList.toggle('active', state.targetPhone === '916398944459');
+            document.getElementById('phone-btn-1').classList.toggle('active', state.targetPhone === '919720517246');
+            saveCustomerMeta();
+            syncLiveWhatsappLinks();
+        }
+
+        function saveCustomerMeta() {
+            state.customer = {
+                name: document.getElementById('custName').value,
+                mobile: document.getElementById('custMobile').value,
+                location: document.getElementById('custLocation').value,
+                notes: document.getElementById('custNotes').value,
+                orderType: state.orderType,
+                targetPhone: state.targetPhone
+            };
+            try {
+                localStorage.setItem('mrd_customer', JSON.stringify(state.customer));
+            } catch (e) {}
+            syncLiveWhatsappLinks();
+        }
+
+        function restorePersistedState() {
+            try {
+                const savedTheme = localStorage.getItem('mrd_theme');
+                if (savedTheme) state.theme = savedTheme;
+
+                const savedCart = JSON.parse(localStorage.getItem('mrd_cart') || '{}');
+                if (savedCart && typeof savedCart === 'object') {
+                    state.cart = savedCart;
+                }
+
+                const savedCust = JSON.parse(localStorage.getItem('mrd_customer') || 'null');
+                if (savedCust) {
+                    state.customer = savedCust;
+                    document.getElementById('custName').value = savedCust.name || '';
+                    document.getElementById('custMobile').value = savedCust.mobile || '';
+                    document.getElementById('custLocation').value = savedCust.location || '';
+                    document.getElementById('custNotes').value = savedCust.notes || '';
+                    if (savedCust.orderType) state.orderType = savedCust.orderType;
+                    if (savedCust.targetPhone) state.targetPhone = normalizeIndianPhone(savedCust.targetPhone);
+                }
+            } catch (e) {}
+        }
+
+        function copyOrderMessageAction() {
+            const text = buildOrderMessage();
+            const textarea = document.getElementById('fallbackMessagePreview');
+            if (textarea) {
+                textarea.value = text;
+                textarea.select();
+                textarea.setSelectionRange(0, 99999);
+            }
+            let copied = false;
+            try {
+                copied = document.execCommand('copy');
+            } catch (e) {}
+
+            if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).catch(() => {});
+            }
+
+            const btnText = document.getElementById('copyOrderBtnText');
+            if (btnText) {
+                btnText.textContent = I18N[state.lang].copiedText;
+                setTimeout(() => {
+                    btnText.textContent = I18N[state.lang].copyOrderBtn;
+                }, 2000);
+            }
+            showToast(state.lang === 'hi' ? 'ऑर्डर मैसेज कॉपी हो गया 📋' : 'Order message copied 📋');
+        }
+
+        function openCartModal() {
+            updateCartUI();
+            document.getElementById('cartModalBackdrop').classList.add('open');
+        }
+
+        function closeCartModal() {
+            document.getElementById('cartModalBackdrop').classList.remove('open');
+        }
+
+        function openLightbox(itemId) {
+            const item = MENU_ITEMS.find(d => d.id === itemId);
+            if (!item) return;
+            state.lightboxItemId = itemId;
+
+            const activeVar = state.selectedVariants[item.id] || getDefaultVariant(item);
+            const primaryName = state.lang === 'hi' ? item.nameHi : item.nameEn;
+            const secondaryName = state.lang === 'hi' ? item.nameEn : item.nameHi;
+            const fallbackSvg = createHdDishSvg(item.nameHi, item.nameEn, item.category, item.id);
+
+            const imgEl = document.getElementById('lightboxImg');
+            imgEl.onerror = function() {
+                this.onerror = null;
+                this.src = fallbackSvg;
+            };
+            imgEl.src = item.image;
+
+            document.getElementById('lightboxTitle').textContent = primaryName;
+            document.getElementById('lightboxSubtitle').textContent = secondaryName;
+
+            const varContainer = document.getElementById('lightboxVariants');
+            if (item.piece !== undefined) {
+                varContainer.innerHTML = `<button type="button" class="variant-btn selected"><span>${I18N[state.lang].perPiece}</span><span>₹${item.piece}</span></button>`;
+            } else if (item.half !== null && item.half !== undefined) {
+                varContainer.innerHTML = `
+                    <button type="button" class="variant-btn ${activeVar === 'half' ? 'selected' : ''}" onclick="selectDishVariant(${item.id}, 'half')">
+                        <span>${I18N[state.lang].half}</span><span>₹${item.half}</span>
+                    </button>
+                    <button type="button" class="variant-btn ${activeVar === 'full' ? 'selected' : ''}" onclick="selectDishVariant(${item.id}, 'full')">
+                        <span>${I18N[state.lang].full}</span><span>₹${item.full}</span>
+                    </button>
+                `;
+            } else {
+                varContainer.innerHTML = `<button type="button" class="variant-btn selected"><span>${I18N[state.lang].fullOnly}</span><span>₹${item.full}</span></button>`;
+            }
+
+            document.getElementById('lightboxAddBtn').onclick = function() {
+                addToCart(item.id, activeVar);
+                closeLightbox();
+            };
+
+            document.getElementById('lightboxBackdrop').classList.add('open');
+        }
+
+        function closeLightbox() {
+            state.lightboxItemId = null;
+            document.getElementById('lightboxBackdrop').classList.remove('open');
+        }
+
+        function handleBackdropClick(event, backdropId) {
+            if (event.target && event.target.id === backdropId) {
+                if (backdropId === 'cartModalBackdrop') closeCartModal();
+                if (backdropId === 'lightboxBackdrop') closeLightbox();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            restorePersistedState();
+            setTheme(state.theme);
+            setOrderType(state.orderType);
+            setTargetPhone(state.targetPhone);
+            setLanguage(state.lang);
+            syncLiveWhatsappLinks();
+        });
+    </script>
+</body>
+</html>
