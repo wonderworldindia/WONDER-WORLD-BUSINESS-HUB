@@ -18,6 +18,7 @@ Customer-facing restaurant digital menu and WhatsApp ordering enquiry app.
 
 - Hub landing page: `index.html`
 - VANSH CUISINE 360: `businesses/vansh-cuisine-360/index.html`
+- ASHA GARMENTS — Online Store & Admin POS: `businesses/asha-garments/index.html`
 
 ## GitHub Pages setup
 
