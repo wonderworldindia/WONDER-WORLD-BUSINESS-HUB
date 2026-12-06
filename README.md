@@ -19,10 +19,19 @@ Customer-facing restaurant digital menu and WhatsApp ordering enquiry app.
 - Hub landing page: `index.html`
 - VANSH CUISINE 360: `businesses/vansh-cuisine-360/index.html`
 - ASHA GARMENTS — Online Store & Admin POS: `businesses/asha-garments/index.html`
+- MATHURIYA RAJPUT DHABA — Digital Menu & WhatsApp Order: `businesses/mathuriya-rajput-dhaba/index.html`
 
 ## GitHub Pages setup
 
 Open **Settings → Pages**, choose **Deploy from a branch**, select branch `main` and folder `/(root)`, then save. After GitHub Pages publishes the site, the restaurant module will be available under `/businesses/vansh-cuisine-360/`.
+
+### MATHURIYA RAJPUT DHABA
+
+- Hindi/English digital menu with 32 listed menu items
+- Search and category filters, dish images, variants and cart
+- Dine-in, takeaway and home-delivery order types
+- WhatsApp order message generation, copy fallback and customer details
+- Five visual themes and local browser persistence for cart/customer preferences
 
 ## Customer order notice
 
