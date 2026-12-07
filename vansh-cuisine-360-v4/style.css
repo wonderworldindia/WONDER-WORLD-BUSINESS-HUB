@@ -1391,9 +1391,38 @@ label {
   color: var(--muted);
 }
 
-/* ==================== MOBILE BOTTOM NAV ==================== */
-.mobilebar {
-  display: none;
+/* ==================== MOBILE HIGHLIGHT NAV ==================== */
+.mobilebar { display:none; }
+@media (max-width: 860px) {
+  .mobilebar {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    position:fixed;
+    left:0; right:0; bottom:0;
+    z-index:40;
+    height:calc(62px + env(safe-area-inset-bottom));
+    padding-bottom:env(safe-area-inset-bottom);
+    background:var(--header-bg);
+    border-top:1px solid var(--line);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+  }
+  .mob-item {
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:4px; min-height:50px; border:0; background:transparent;
+    color:var(--muted); text-decoration:none; padding:4px 2px;
+  }
+  .mob-item svg { width:23px; height:23px; }
+  .mob-item small { font-size:11px; font-weight:600; line-height:1; }
+  .mob-item.active { color:var(--gold-soft); }
+  .mob-icon-wrap { position:relative; display:inline-flex; }
+  .mob-badge {
+    position:absolute; top:-5px; right:-10px; min-width:16px; height:16px;
+    padding:0 4px; border-radius:99px; background:var(--gold);
+    color:var(--gold-ink); font-size:10px; font-weight:700;
+    display:grid; place-items:center;
+  }
+  .sitefoot { padding-bottom:100px; }
 }
 
 /* ==================== MODAL & TOAST ==================== */
