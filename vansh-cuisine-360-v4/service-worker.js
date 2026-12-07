@@ -1,13 +1,14 @@
 'use strict';
 
 const PREFIX = 'vansh-cuisine-360-v4-';
-const CACHE = PREFIX + '2026-11-29-v4-prod-4';
+const CACHE = PREFIX + '2026-12-07-v4-hotel-staff-1';
 
 const CORE = [
   './',
   './index.html',
   './style.css',
   './app.js',
+  './staff-mode.js',
   './menu-data.json',
   './manifest.json',
   './icon-192.svg',
