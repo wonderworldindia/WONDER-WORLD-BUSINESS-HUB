@@ -1622,6 +1622,10 @@ function bindEvents() {
 
   if ($('clearCart')) $('clearCart').addEventListener('click', handleClearCart);
 
+  if ($('placeTableOrderBtn')) $('placeTableOrderBtn').addEventListener('click', vcPlaceTableOrder);
+  if ($('vcKdsGrid')) $('vcKdsGrid').addEventListener('click', e=>{const s=e.target.closest('[data-vc-status]');const d=e.target.closest('[data-vc-complete]');if(s)vcSetOrderStatus(s.dataset.vcId,s.dataset.vcStatus);if(d)vcCompleteOrder(d.dataset.vcComplete);});
+  if ($('kitchenRefreshBtn')) $('kitchenRefreshBtn').addEventListener('click', vcRenderKitchen);
+  if ($('printTableQRBtn')) $('printTableQRBtn').addEventListener('click', vcPrintQrs);
   if ($('checkoutForm')) {
     $('checkoutForm').addEventListener('input', saveDraft);
     $('checkoutForm').addEventListener('change', saveDraft);
