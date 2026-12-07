@@ -1833,3 +1833,26 @@ label {
 /* Table ordering fields */
 #tableFields { margin: 10px 0 14px; padding: 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface-elevated); }
 #tableFields.hidden { display:none; }
+
+/* Kitchen display and table QR views */
+.kitchen-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0}
+.kitchen-counts{display:flex;flex-wrap:wrap;gap:8px}
+.kitchen-counts span{border:1px solid var(--line-strong);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:700}
+.kitchen-subhead{font-size:17px;margin:20px 0 10px;color:var(--ivory)}
+.kitchen-empty{padding:24px;text-align:center;color:var(--muted)}
+.kds-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.kds-card{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.kds-card.status-preparing{border-color:var(--gold)}
+.kds-card.status-ready{border-color:#16a34a}
+.kds-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.kds-items{list-style:none;display:grid;gap:7px}
+.kds-items li{display:flex;justify-content:space-between;gap:8px;padding:7px;background:var(--surface-elevated);border-radius:8px;font-size:13px}
+.kds-actions{display:flex;flex-wrap:wrap;gap:8px}
+.kds-actions button{flex:1;min-height:38px}
+.qr-admin-panel{margin-top:22px}
+.qr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.qr-card img{display:block;width:180px;height:180px;max-width:100%;margin:8px auto;object-fit:contain}
+.qr-card a{display:block;color:#1d4ed8;font-size:12px;word-break:break-all}
+.vc-bill-list .billrow small{display:block;color:var(--muted);font-size:11px}
+@media print{body *{visibility:hidden!important}#view-kitchen,#view-kitchen *{visibility:visible!important}#view-kitchen{position:absolute;inset:0;width:100%;padding:0}#view-kitchen .sectionhead button,#view-kitchen .kitchen-toolbar,#view-kitchen .kds-grid,#view-kitchen .table-map,#view-kitchen .kitchen-subhead:not(:first-of-type),#view-kitchen #vcCompletedBills{display:none!important}#vcTableQrGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.qr-card{break-inside:avoid}}
+@media(max-width:520px){.kitchen-toolbar{align-items:flex-start;flex-direction:column}.kds-actions{flex-direction:column}}
