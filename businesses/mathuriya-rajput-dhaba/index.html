@@ -1136,10 +1136,40 @@
             font-size: 13px;
             color: var(--text-secondary);
         }
-    </style>
+    
+/* Owner menu editor */
+.owner-tools-fab{position:fixed;right:14px;top:46%;z-index:1200;border:0;border-radius:999px;padding:12px 15px;background:#111827;color:#fff;font-weight:800;box-shadow:0 5px 20px #0004}
+.owner-editor{position:fixed;inset:0;z-index:1300;background:#0f172acc;display:none;align-items:center;justify-content:center;padding:14px}
+.owner-editor.open{display:flex}.owner-editor-card{width:min(560px,100%);max-height:92vh;overflow:auto;background:#fff;color:#0f172a;border-radius:20px;padding:18px;box-shadow:0 20px 60px #0005}
+.owner-editor-card h2{margin:0 0 8px}.owner-editor-card label{display:block;font-weight:750;margin:12px 0 5px}
+.owner-editor-card input,.owner-editor-card select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit}
+.owner-editor-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.owner-editor-actions button{border:0;border-radius:10px;padding:12px 14px;font-weight:800;background:#1e3a8a;color:#fff}
+.owner-editor-note{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px;font-size:13px;line-height:1.5}
+#ownerImagePreview{width:100%;height:170px;object-fit:cover;border-radius:12px;background:#e2e8f0;margin-top:8px}
+
+</style>
 </head>
 <body>
     <div id="toastNotification" class="toast"></div>
+
+<button type="button" class="owner-tools-fab" onclick="openOwnerEditor()">⚙️ Owner Edit</button>
+<div id="ownerEditor" class="owner-editor" role="dialog" aria-modal="true" aria-label="Owner menu editor">
+ <div class="owner-editor-card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>🍽️ मेन्यू एडिटर</h2><button type="button" onclick="closeOwnerEditor()" aria-label="Close" style="border:0;border-radius:50%;padding:9px 13px;font-size:20px">×</button></div>
+  <div class="owner-editor-note"><b>महत्वपूर्ण:</b> इस पहले अपडेट में बदलाव इसी मोबाइल/ब्राउज़र पर सेव होंगे। सभी ग्राहकों की वेबसाइट पर बदलाव प्रकाशित करने के लिए Firebase Owner Login और Cloud Storage जोड़ना अगला चरण है।</div>
+  <label for="ownerDishSelect">डिश चुनें</label><select id="ownerDishSelect" onchange="ownerLoadDish()"></select>
+  <label for="ownerImageFile">नई फोटो अपलोड करें</label><input id="ownerImageFile" type="file" accept="image/*" onchange="ownerPreviewFile(event)">
+  <img id="ownerImagePreview" alt="Dish photo preview">
+  <div id="ownerPriceFields"></div>
+  <div class="owner-editor-actions">
+   <button type="button" onclick="ownerSaveDish()">इस डिवाइस पर सेव करें</button>
+   <button type="button" onclick="ownerExportChanges()">अपडेट पैकेज डाउनलोड</button>
+   <button type="button" onclick="ownerResetDish()" style="background:#64748b">मूल पर वापस</button>
+  </div>
+  <p id="ownerEditorStatus" aria-live="polite" style="font-size:13px;font-weight:700"></p>
+ </div>
+</div>
+
 
     <!-- Header & Branding -->
     <header class="hero-header">
@@ -1989,6 +2019,70 @@
             } catch (e) {}
         }
 
+
+        // Owner editor: local draft layer. Cloud publishing is intentionally not claimed until Firebase is configured.
+        let ownerPendingImage = '';
+        let ownerCurrentItem = null;
+        function ownerOverrides(){ try{return JSON.parse(localStorage.getItem('mrd_menu_overrides')||'{}')}catch(e){return {}} }
+        function applyOwnerOverrides(){
+            const all=ownerOverrides();
+            MENU_ITEMS.forEach(item=>{const o=all[item.id];if(!o)return;
+                if(o.image)item.image=o.image;
+                ['piece','half','full'].forEach(k=>{if(o[k]!==undefined&&o[k]!==null&&o[k]!=='')item[k]=Number(o[k]);});
+            });
+        }
+        function openOwnerEditor(){
+            const sel=document.getElementById('ownerDishSelect');
+            sel.innerHTML=MENU_ITEMS.map(x=>'<option value="'+x.id+'">'+x.nameHi+' / '+x.nameEn+'</option>').join('');
+            document.getElementById('ownerEditor').classList.add('open'); ownerLoadDish();
+        }
+        function closeOwnerEditor(){document.getElementById('ownerEditor').classList.remove('open');}
+        function ownerLoadDish(){
+            const id=Number(document.getElementById('ownerDishSelect').value);
+            ownerCurrentItem=MENU_ITEMS.find(x=>x.id===id);if(!ownerCurrentItem)return;
+            ownerPendingImage='';
+            document.getElementById('ownerImageFile').value='';
+            document.getElementById('ownerImagePreview').src=ownerCurrentItem.image||'';
+            let fields='';
+            if(ownerCurrentItem.piece!==undefined) fields='<label>प्रति पीस कीमत (₹)</label><input id="ownerPiece" type="number" min="0" step="1" value="'+ownerCurrentItem.piece+'">';
+            else if(ownerCurrentItem.half!==null&&ownerCurrentItem.half!==undefined) fields='<label>हाफ कीमत (₹)</label><input id="ownerHalf" type="number" min="0" step="1" value="'+ownerCurrentItem.half+'"><label>फुल कीमत (₹)</label><input id="ownerFull" type="number" min="0" step="1" value="'+ownerCurrentItem.full+'">';
+            else fields='<label>कीमत (₹)</label><input id="ownerFull" type="number" min="0" step="1" value="'+ownerCurrentItem.full+'">';
+            document.getElementById('ownerPriceFields').innerHTML=fields;
+            document.getElementById('ownerEditorStatus').textContent='';
+        }
+        function ownerPreviewFile(ev){
+            const file=ev.target.files&&ev.target.files[0];if(!file)return;
+            if(!file.type.startsWith('image/')){alert('कृपया image file चुनें');return;}
+            const reader=new FileReader();reader.onload=()=>{
+                const img=new Image();img.onload=()=>{
+                    const canvas=document.createElement('canvas');const scale=Math.min(1,1000/Math.max(img.width,img.height));
+                    canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+                    canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+                    ownerPendingImage=canvas.toDataURL('image/jpeg',0.78);
+                    document.getElementById('ownerImagePreview').src=ownerPendingImage;
+                };img.src=reader.result;
+            };reader.readAsDataURL(file);
+        }
+        function ownerSaveDish(){
+            if(!ownerCurrentItem)return;
+            const id=ownerCurrentItem.id, all=ownerOverrides(), o=all[id]||{};
+            if(ownerPendingImage)o.image=ownerPendingImage;
+            ['piece','half','full'].forEach(k=>{const el=document.getElementById('owner'+k[0].toUpperCase()+k.slice(1));if(el){const v=Number(el.value);if(!Number.isFinite(v)||v<0){alert('कीमत सही भरें');return;}o[k]=v;}});
+            all[id]=o;
+            try{localStorage.setItem('mrd_menu_overrides',JSON.stringify(all));applyOwnerOverrides();renderMenu();
+                document.getElementById('ownerEditorStatus').textContent='सेव हो गया — इस ब्राउज़र में मेन्यू अपडेट दिखेगा।';
+            }catch(e){document.getElementById('ownerEditorStatus').textContent='सेव नहीं हुआ: ब्राउज़र स्टोरेज भर गया है। छोटी फोटो चुनें।';}
+        }
+        function ownerResetDish(){
+            if(!ownerCurrentItem)return;const all=ownerOverrides();delete all[ownerCurrentItem.id];
+            localStorage.setItem('mrd_menu_overrides',JSON.stringify(all));location.reload();
+        }
+        function ownerExportChanges(){
+            const blob=new Blob([JSON.stringify(ownerOverrides(),null,2)],{type:'application/json'});
+            const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='mathuriya-dhaba-menu-updates.json';a.click();URL.revokeObjectURL(url);
+            document.getElementById('ownerEditorStatus').textContent='अपडेट पैकेज डाउनलोड हो गया। इसे साइट पर प्रकाशित करने के लिए अगला cloud-sync चरण चाहिए।';
+        }
+
         function renderMenu() {
             const grid = document.getElementById('menuGrid');
             const filtered = MENU_ITEMS.filter(item => {
@@ -2375,6 +2469,7 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            applyOwnerOverrides();
             restorePersistedState();
             setTheme(state.theme);
             setOrderType(state.orderType);
