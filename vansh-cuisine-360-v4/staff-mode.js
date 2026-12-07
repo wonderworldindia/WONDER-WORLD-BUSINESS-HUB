@@ -61,6 +61,7 @@
     <div class="vc-staff-grid">
       <button type="button" data-staff-view="menu">🍽️ Open Menu</button>
       <button type="button" data-staff-view="party">🎉 Party Enquiries</button>
+      <button type="button" data-staff-highlight>✨ Highlights</button>
       <button type="button" data-staff-call>📞 Call Restaurant</button>
       <button type="button" data-staff-wa>💬 WhatsApp</button>
     </div>
@@ -128,6 +129,15 @@
       if (nav) nav.click();
       panel.hidden = true;
     });
+  });
+  panel.querySelector('[data-staff-highlight]').addEventListener('click', () => {
+    const home = document.querySelector('[data-view="home"]');
+    if (home) home.click();
+    panel.hidden = true;
+    window.setTimeout(() => {
+      const highlights = document.getElementById('specials-heading') || document.getElementById('specialsGrid');
+      if (highlights) highlights.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 180);
   });
   panel.querySelector('[data-staff-call]').addEventListener('click', () => { location.href = 'tel:8104689152'; });
   panel.querySelector('[data-staff-wa]').addEventListener('click', () => { window.open('https://wa.me/9368576483', '_blank', 'noopener'); });
