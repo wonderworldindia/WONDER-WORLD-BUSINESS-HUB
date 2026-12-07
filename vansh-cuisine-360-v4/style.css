@@ -1396,7 +1396,7 @@ label {
 @media (max-width: 860px) {
   .mobilebar {
     display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-template-columns:repeat(5,minmax(0,1fr));
     position:fixed;
     left:0; right:0; bottom:0;
     z-index:40;
@@ -1829,3 +1829,7 @@ label {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Table ordering fields */
+#tableFields { margin: 10px 0 14px; padding: 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface-elevated); }
+#tableFields.hidden { display:none; }
