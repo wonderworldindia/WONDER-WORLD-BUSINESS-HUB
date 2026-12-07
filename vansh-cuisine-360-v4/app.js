@@ -1641,10 +1641,6 @@ function bindEvents() {
   if ($('partyForm')) $('partyForm').addEventListener('submit', submitParty);
   if ($('orderType')) $('orderType').addEventListener('change', toggleAddress);
   if ($('tableNumber')) $('tableNumber').addEventListener('change', saveDraft);
-  if ($('kitchenRefreshBtn')) $('kitchenRefreshBtn').addEventListener('click', vcRenderKitchen);
-  if ($('printTableQRBtn')) $('printTableQRBtn').addEventListener('click', vcPrintQrs);
-  if ($('vcKdsGrid')) $('vcKdsGrid').addEventListener('click', e=>{const s=e.target.closest('[data-vc-status]');const d=e.target.closest('[data-vc-complete]');if(s)vcSetOrderStatus(s.dataset.vcId,s.dataset.vcStatus);if(d)vcCompleteOrder(d.dataset.vcComplete);});
-  if ($('placeTableOrderBtn')) $('placeTableOrderBtn').addEventListener('click', vcPlaceTableOrder);
   if ($('copyOrder')) $('copyOrder').addEventListener('click', () => copyText(lastOrder));
 
   if ($('themeSelect')) {
