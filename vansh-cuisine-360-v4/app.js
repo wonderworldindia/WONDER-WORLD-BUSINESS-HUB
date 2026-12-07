@@ -1912,6 +1912,7 @@ if (typeof document !== 'undefined') {
 
 /* ==================== TABLE ORDERS + KITCHEN DISPLAY ==================== */
 const VC360_ACTIVE_KEY = 'vc360_active_orders';
+window.addEventListener('storage', e=>{if(e.key===VC360_ACTIVE_KEY||e.key===VC360_BILLS_KEY){vcActiveOrders=vcLoadOrders(VC360_ACTIVE_KEY);vcCompletedBills=vcLoadOrders(VC360_BILLS_KEY);vcRenderKitchen();vcRenderCompletedBills();}});
 const VC360_BILLS_KEY = 'vc360_completed_bills';
 function vcLoadOrders(key) { try { const v=JSON.parse(localStorage.getItem(key)||'[]'); return Array.isArray(v)?v:[]; } catch { return []; } }
 function vcSaveOrders() {
