@@ -50,6 +50,7 @@
         <button type="button" class="nav-link" data-view="menu" data-nav="menu">Menu</button>
         <button type="button" class="nav-link" data-view="party" data-nav="party">Party / Function</button>
         <button type="button" class="nav-link" data-view="cart" data-nav="cart">Cart <span id="cartCount" class="count-num">0</span></button>
+        <button type="button" class="nav-link" data-view="kitchen" data-nav="kitchen">Kitchen</button>
       </nav>
 
       <div class="headtools">
@@ -598,6 +599,18 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ==================== KITCHEN DISPLAY / TABLE ORDERS ==================== -->
+    <section id="view-kitchen" class="view" aria-label="Kitchen Display and Table Orders">
+      <div class="wrap">
+        <div class="sectionhead"><div><p class="kicker">RESTAURANT OPERATIONS</p><h1>Kitchen Display &amp; Table Orders</h1><p class="muted">12-table floor status, active tickets and printable table QR codes</p></div><button type="button" class="gold" id="kitchenRefreshBtn">Refresh Orders</button></div>
+        <div class="panel kitchen-toolbar"><div><strong>Live order status</strong><p class="muted small-note">Orders created on this browser/device are shown here.</p></div><div class="kitchen-counts"><span id="kdsNewCount">0 New</span><span id="kdsPreparingCount">0 Preparing</span><span id="kdsReadyCount">0 Ready</span></div></div>
+        <h2 class="kitchen-subhead">12-Table Floor</h2><div class="table-map" id="vcTableMap"></div>
+        <h2 class="kitchen-subhead">Kitchen Tickets</h2><div class="kds-grid" id="vcKdsGrid"></div>
+        <div class="panel qr-admin-panel"><div class="sectionhead"><div><p class="kicker">TABLE SETUP</p><h2>Table QR Codes (1–12)</h2><p class="muted small-note">These are real QR images generated from the live table URL.</p></div><button type="button" class="outline" id="printTableQRBtn">Print all QR codes</button></div><div class="qr-grid" id="vcTableQrGrid"></div></div>
+        <h2 class="kitchen-subhead">Completed Bills</h2><div class="panel"><div id="vcCompletedBills"></div></div>
       </div>
     </section>
   </main>
