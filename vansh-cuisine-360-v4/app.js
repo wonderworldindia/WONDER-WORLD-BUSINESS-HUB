@@ -956,9 +956,8 @@ function go(viewId, category) {
     v.classList.toggle('active', v.id === 'view-' + viewId);
   });
   setActiveNav(viewId);
-  if (viewId === 'cart') {
-    drawCart();
-  }
+  if (viewId === 'cart') { drawCart(); }
+  if (viewId === 'kitchen') { vcRenderKitchen(); vcRenderCompletedBills(); vcRenderTableQrs(); }
   if (typeof window !== 'undefined') {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -1638,6 +1637,10 @@ function bindEvents() {
   if ($('partyForm')) $('partyForm').addEventListener('submit', submitParty);
   if ($('orderType')) $('orderType').addEventListener('change', toggleAddress);
   if ($('tableNumber')) $('tableNumber').addEventListener('change', saveDraft);
+  if ($('kitchenRefreshBtn')) $('kitchenRefreshBtn').addEventListener('click', vcRenderKitchen);
+  if ($('printTableQRBtn')) $('printTableQRBtn').addEventListener('click', vcPrintQrs);
+  if ($('vcKdsGrid')) $('vcKdsGrid').addEventListener('click', e=>{const s=e.target.closest('[data-vc-status]');const d=e.target.closest('[data-vc-complete]');if(s)vcSetOrderStatus(s.dataset.vcId,s.dataset.vcStatus);if(d)vcCompleteOrder(d.dataset.vcComplete);});
+  if ($('placeTableOrderBtn')) $('placeTableOrderBtn').addEventListener('click', vcPlaceTableOrder);
   if ($('copyOrder')) $('copyOrder').addEventListener('click', () => copyText(lastOrder));
 
   if ($('themeSelect')) {
@@ -1866,6 +1869,7 @@ async function init() {
   if (menuLoaded) cleanCart();
   drawCart();
   updateSpecialButtons();
+  vcRenderKitchen(); vcRenderCompletedBills(); vcRenderTableQrs();
   applyLanguage();
 }
 
@@ -1901,3 +1905,77 @@ if (typeof module !== 'undefined' && module.exports) {
 if (typeof document !== 'undefined') {
   init();
 }
+
+/* ==================== TABLE ORDERS + KITCHEN DISPLAY ==================== */
+const VC360_ACTIVE_KEY = 'vc360_active_orders';
+const VC360_BILLS_KEY = 'vc360_completed_bills';
+function vcLoadOrders(key) { try { const v=JSON.parse(localStorage.getItem(key)||'[]'); return Array.isArray(v)?v:[]; } catch { return []; } }
+function vcSaveOrders() {
+  try { localStorage.setItem(VC360_ACTIVE_KEY, JSON.stringify(vcActiveOrders)); localStorage.setItem(VC360_BILLS_KEY, JSON.stringify(vcCompletedBills)); }
+  catch { toast('Storage is full or unavailable on this device.'); }
+}
+let vcActiveOrders = vcLoadOrders(VC360_ACTIVE_KEY);
+let vcCompletedBills = vcLoadOrders(VC360_BILLS_KEY);
+function vcMakeId() { return 'VC-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2,5).toUpperCase(); }
+function vcPlaceTableOrder() {
+  const totals = computeCartTotals(cart, menuData.items);
+  if (!totals.units) { toast('Add dishes before sending an order.'); return; }
+  const tableNo = $('tableNumber')?.value || new URLSearchParams(location.search).get('table') || '';
+  if (!/^(?:[1-9]|1[0-2])$/.test(String(tableNo))) { toast('Please select Table 1–12.'); $('tableNumber')?.focus(); return; }
+  const name = sanitizeText($('custName')?.value || '',80) || 'Table Guest';
+  const phone = sanitizeText($('custPhone')?.value || '',20);
+  const notes = sanitizeText($('instructions')?.value || '',300);
+  const items = totals.lines.map(({item,qty,lineTotal})=>({id:item.id,name:item.name,qty,price:item.priceType==='MRP'?null:Number(item.price),priceType:item.priceType,lineTotal}));
+  const amount = totals.fixedTotal;
+  const order = {id:vcMakeId(),table:'Table '+tableNo,tableNumber:Number(tableNo),guest:name,phone,notes,items,subtotal:amount,mrpUnits:totals.mrpUnits,total:amount,status:'new',createdAt:Date.now()};
+  vcActiveOrders.unshift(order); vcSaveOrders();
+  cart={}; saveJSON('vc360_cart',cart); drawCart(); renderMenu(); updateSpecialButtons();
+  vcRenderKitchen(); go('kitchen'); toast('Order '+order.id+' sent to kitchen on this device.');
+}
+function vcSetOrderStatus(id,status) {
+  if(!['preparing','ready'].includes(status)) return;
+  const order=vcActiveOrders.find(o=>o.id===id); if(!order)return;
+  order.status=status; order.updatedAt=Date.now(); vcSaveOrders(); vcRenderKitchen();
+}
+function vcCompleteOrder(id) {
+  const i=vcActiveOrders.findIndex(o=>o.id===id); if(i<0)return;
+  const order=vcActiveOrders.splice(i,1)[0];
+  vcCompletedBills.unshift({...order,completedAt:Date.now(),paymentStatus:'Pending'});
+  vcSaveOrders(); vcRenderKitchen(); vcRenderCompletedBills(); toast('Bill generated for '+order.id+'. Payment is not recorded as received.');
+}
+function vcEscape(s) { return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function vcRenderKitchen() {
+  const map=$('vcTableMap'),grid=$('vcKdsGrid'); if(!map||!grid)return;
+  const counts={new:0,preparing:0,ready:0}; vcActiveOrders.forEach(o=>counts[o.status]=(counts[o.status]||0)+1);
+  $('kdsNewCount').textContent=counts.new+' New'; $('kdsPreparingCount').textContent=counts.preparing+' Preparing'; $('kdsReadyCount').textContent=counts.ready+' Ready';
+  map.replaceChildren();
+  for(let n=1;n<=12;n++){
+    const o=vcActiveOrders.find(x=>x.tableNumber===n),el=document.createElement('div');
+    el.className='t-box'+(o?' occupied':''); el.innerHTML='<strong>Table '+n+'</strong><span>'+ (o?vcEscape(o.id)+' · '+vcEscape(o.status):'Available')+'</span>'; map.append(el);
+  }
+  if(!vcActiveOrders.length){grid.innerHTML='<div class="panel kitchen-empty">No active orders. New dine-in orders will appear here.</div>';return;}
+  grid.innerHTML=vcActiveOrders.map(o=>'<article class="kds-card status-'+vcEscape(o.status)+'"><div class="kds-top"><div><strong>'+vcEscape(o.table)+'</strong><div class="muted small-note">#'+vcEscape(o.id)+' · '+vcEscape(o.guest)+' · '+Math.max(0,Math.floor((Date.now()-o.createdAt)/60000))+' min</div></div><badge>'+vcEscape(o.status.toUpperCase())+'</badge></div><ul class="kds-items">'+o.items.map(it=>'<li><span>'+it.qty+'× '+vcEscape(it.name)+'</span><b>'+(it.lineTotal===null?'MRP':formatMoney(it.lineTotal))+'</b></li>').join('')+'</ul><p class="muted small-note">'+(o.notes?'Note: '+vcEscape(o.notes):'No special instructions')+'</p><div class="kds-actions">'+(o.status==='new'?'<button class="gold" data-vc-status="preparing" data-vc-id="'+vcEscape(o.id)+'">Start Preparing</button>':'')+(o.status==='preparing'?'<button class="gold" data-vc-status="ready" data-vc-id="'+vcEscape(o.id)+'">Mark Ready</button>':'')+'<button class="green" data-vc-complete="'+vcEscape(o.id)+'">Complete &amp; Generate Bill</button></div></article>').join('');
+}
+function vcRenderCompletedBills() {
+  const host=$('vcCompletedBills');if(!host)return;
+  if(!vcCompletedBills.length){host.textContent='No completed bills yet.';return;}
+  host.innerHTML='<div class="vc-bill-list">'+vcCompletedBills.slice(0,30).map(b=>'<div class="billrow"><span><b>'+vcEscape(b.table)+' · '+vcEscape(b.id)+'</b><small>'+vcEscape(b.guest)+' · '+new Date(b.completedAt).toLocaleString()+'</small></span><b>'+formatMoney(b.subtotal)+'</b></div>').join('')+'</div>';
+}
+function vcQrImageUrl(text) {
+  // QR Server returns standards-compliant QR image for the exact table URL.
+  return 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=12&data='+encodeURIComponent(text);
+}
+function vcRenderTableQrs() {
+  const host=$('vcTableQrGrid');if(!host||host.dataset.ready==='1')return;
+  const base=new URL('./',location.href);
+  for(let n=1;n<=12;n++){
+    const url=new URL('./',location.href);url.searchParams.set('table',String(n));
+    const card=document.createElement('div');card.className='qr-card';
+    const title=document.createElement('strong');title.textContent='TABLE '+n;
+    const img=document.createElement('img');img.alt='QR code for Table '+n;img.loading='lazy';img.width=180;img.height=180;img.src=vcQrImageUrl(url.href);
+    const link=document.createElement('a');link.href=url.href;link.textContent='Open table link';link.target='_blank';link.rel='noopener';
+    card.append(title,img,link);host.append(card);
+  }
+  host.dataset.ready='1';
+}
+function vcPrintQrs() { window.print(); }
