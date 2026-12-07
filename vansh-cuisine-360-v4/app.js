@@ -163,8 +163,9 @@ function buildOrderMessage({ cartObj, items, customer }) {
     `${item.name} × ${qty} = ${item.priceType === 'MRP' ? 'MRP to confirm' : formatMoney(lineTotal)}`
   );
   const rawOrderType = sanitizeText(customer.orderType, 40);
-  const orderType = rawOrderType === 'Takeaway / Pickup' ? 'Takeaway / Pickup' : 'Home Delivery';
-  const address = orderType === 'Home Delivery' ? sanitizeText(customer.address, 300) : 'Takeaway';
+  const orderType = ['Takeaway / Pickup', 'Dine-in / Table Service'].includes(rawOrderType) ? rawOrderType : 'Home Delivery';
+  const tableNumber = orderType === 'Dine-in / Table Service' ? sanitizeText(customer.tableNumber, 3) : '';
+  const address = orderType === 'Home Delivery' ? sanitizeText(customer.address, 300) : (orderType === 'Dine-in / Table Service' ? `Restaurant — Table ${tableNumber || 'to be assigned'}` : 'Takeaway');
   const landmark = sanitizeText(customer.landmark, 120) || '—';
   const instructions = sanitizeText(customer.instructions, 300) || '—';
 
@@ -173,6 +174,7 @@ function buildOrderMessage({ cartObj, items, customer }) {
     `Customer: ${sanitizeText(customer.name, 80)}`,
     `Mobile: ${sanitizeText(customer.phone, 20)}`,
     `Order type: ${orderType}`,
+    ...(tableNumber ? [`Table: ${tableNumber}`] : []),
     `Address: ${address}`,
     `Landmark: ${landmark}`,
     '',
@@ -1267,14 +1269,19 @@ function toggleAddress() {
   const orderType = $('orderType');
   const addressFields = $('addressFields');
   const custAddress = $('custAddress');
+  const tableFields = $('tableFields');
+  const tableNumber = $('tableNumber');
   if (!orderType || !addressFields || !custAddress) return;
   const delivery = orderType.value === 'Home Delivery';
+  const dineIn = orderType.value === 'Dine-in / Table Service';
   addressFields.classList.toggle('hidden', !delivery);
+  if (tableFields) tableFields.classList.toggle('hidden', !dineIn);
   custAddress.required = delivery;
+  if (tableNumber) tableNumber.required = dineIn;
 }
 
 function saveDraft() {
-  const ids = ['custName', 'custPhone', 'orderType', 'custAddress', 'landmark', 'instructions'];
+  const ids = ['custName', 'custPhone', 'orderType', 'tableNumber', 'custAddress', 'landmark', 'instructions'];
   const draft = {};
   ids.forEach(id => {
     const el = $(id);
@@ -1351,6 +1358,7 @@ function submitOrder(e) {
       name: $('custName').value,
       phone: phoneVal,
       orderType: $('orderType').value,
+      tableNumber: $('tableNumber') ? $('tableNumber').value : '',
       address: $('custAddress').value,
       landmark: $('landmark').value,
       instructions: $('instructions').value
@@ -1496,6 +1504,7 @@ function applyLanguage() {
   };
   localizeSelect('sortSelect', dict.sortOptions);
   localizeSelect('orderType', dict.orderTypeOptions);
+  if ($('tableNumber')) Array.from($('tableNumber').options).forEach(opt => { if (opt.value) opt.textContent = lang === 'hi' ? `टेबल ${opt.value}` : `Table ${opt.value}`; });
   localizeSelect('partyType', dict.partyTypeOptions);
 
   if ($('searchInput')) {
@@ -1628,6 +1637,7 @@ function bindEvents() {
 
   if ($('partyForm')) $('partyForm').addEventListener('submit', submitParty);
   if ($('orderType')) $('orderType').addEventListener('change', toggleAddress);
+  if ($('tableNumber')) $('tableNumber').addEventListener('change', saveDraft);
   if ($('copyOrder')) $('copyOrder').addEventListener('click', () => copyText(lastOrder));
 
   if ($('themeSelect')) {
@@ -1802,6 +1812,15 @@ function bindEvents() {
 
 async function init() {
   cart = loadJSON('vc360_cart', {});
+  const tableFromQr = new URLSearchParams(location.search).get('table');
+  if (/^(?:[1-9]|1[0-2])$/.test(tableFromQr || '')) {
+    const orderType = $('orderType');
+    const tableSelect = $('tableNumber');
+    if (orderType) orderType.value = 'Dine-in / Table Service';
+    if (tableSelect) tableSelect.value = tableFromQr;
+    toggleAddress();
+    saveDraft();
+  }
   restoreDraft();
   bindEvents();
   attachImageFallbacks();
