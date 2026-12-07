@@ -1812,6 +1812,7 @@ function bindEvents() {
 
 async function init() {
   cart = loadJSON('vc360_cart', {});
+  restoreDraft();
   const tableFromQr = new URLSearchParams(location.search).get('table');
   if (/^(?:[1-9]|1[0-2])$/.test(tableFromQr || '')) {
     const orderType = $('orderType');
@@ -1821,7 +1822,6 @@ async function init() {
     toggleAddress();
     saveDraft();
   }
-  restoreDraft();
   bindEvents();
   attachImageFallbacks();
   networkState();
