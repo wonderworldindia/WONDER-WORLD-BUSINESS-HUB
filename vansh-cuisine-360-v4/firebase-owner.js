@@ -1,8 +1,8 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {getFirestore,collection,onSnapshot,query,orderBy,doc,updateDoc} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
-// Paste the Firebase Web App config values from Firebase Console here before publishing.
-const cfg={apiKey:'PASTE_API_KEY',authDomain:'vansh-cuisine-360-v5.firebaseapp.com',projectId:'vansh-cuisine-360-v5',storageBucket:'vansh-cuisine-360-v5.firebasestorage.app',messagingSenderId:'310619990515',appId:'1:310619990515:web:adfcced8ed51652f398a86'};
+// Firebase Web App configuration
+const cfg={apiKey:'AIzaSyDG6W7eFg94f7kaN-WeJGYPKLsVUURgr-Y',authDomain:'vansh-cuisine-360-v5.firebaseapp.com',projectId:'vansh-cuisine-360-v5',storageBucket:'vansh-cuisine-360-v5.firebasestorage.app',messagingSenderId:'310619990515',appId:'1:310619990515:web:adfcced8ed51652f398a86',measurementId:'G-YMNHSXR2Q6'};
 const UID='pDzk1LQdLkTPgzR0hw6AB4RUzDp1', EMAIL='vanshcuisine360@gmail.com', app=initializeApp(cfg), auth=getAuth(app), db=getFirestore(app), $=id=>document.getElementById(id);
 let stopOrders=null,stopParties=null;
 function state(t){$('ownerState').textContent=t}
