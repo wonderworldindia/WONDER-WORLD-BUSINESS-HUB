@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function owner(){return request.auth!=null && request.auth.uid=='pDzk1LQdLkTPgzR0hw6AB4RUzDp1' && request.auth.token.email=='vanshcuisine360@gmail.com' && request.auth.token.email_verified==true;}
+  function validName(v){return v is string && v.size()>=2 && v.size()<=80;}
+  function validPhone(v){return v is string && v.matches('^[6-9][0-9]{9}$');}
+  function validMsg(v){return v is string && v.size()<=4000;}
+  function validStatus(v){return v in ['new','contacted','confirmed','completed','cancelled'];}
+  function statusOnly(){return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']) && validStatus(request.resource.data.status);}
+  match /orderRequests/{id}{
+   allow create: if request.resource.data.keys().hasAll(['name','phone','orderType','address','landmark','instructions','cart','message','status','createdAt']) && request.resource.data.keys().hasOnly(['name','phone','orderType','address','landmark','instructions','cart','message','status','createdAt']) && validName(request.resource.data.name) && validPhone(request.resource.data.phone) && request.resource.data.orderType is string && request.resource.data.orderType.size()<=40 && request.resource.data.address is string && request.resource.data.address.size()<=300 && request.resource.data.landmark is string && request.resource.data.landmark.size()<=120 && request.resource.data.instructions is string && request.resource.data.instructions.size()<=300 && request.resource.data.cart is list && request.resource.data.cart.size()>=1 && request.resource.data.cart.size()<=40 && validMsg(request.resource.data.message) && request.resource.data.status=='new' && request.resource.data.createdAt==request.time;
+   allow read: if owner(); allow update: if owner() && statusOnly(); allow delete: if owner();
+  }
+  match /partyEnquiries/{id}{
+   allow create: if request.resource.data.keys().hasAll(['name','phone','type','date','guests','needs','message','status','createdAt']) && request.resource.data.keys().hasOnly(['name','phone','type','date','guests','needs','message','status','createdAt']) && validName(request.resource.data.name) && validPhone(request.resource.data.phone) && request.resource.data.type is string && request.resource.data.type.size()<=80 && request.resource.data.date is string && request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') && request.resource.data.guests is string && request.resource.data.guests.size()<=20 && request.resource.data.needs is string && request.resource.data.needs.size()<=500 && validMsg(request.resource.data.message) && request.resource.data.status=='new' && request.resource.data.createdAt==request.time;
+   allow read: if owner(); allow update: if owner() && statusOnly(); allow delete: if owner();
+  }
+  match /{document=**}{allow read,write:if false;}
+ }
+}
