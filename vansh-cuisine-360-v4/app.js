@@ -1944,23 +1944,74 @@ function vcCompleteOrder(id) {
   vcCompletedBills.unshift({...order,completedAt:Date.now(),paymentStatus:'Pending'});
   vcSaveOrders(); vcRenderKitchen(); vcRenderCompletedBills(); toast('Bill generated for '+order.id+'. Payment is not recorded as received.');
 }
-function vcEscape(s) { return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function vcMakeElement(tag,className,textValue) {
+  const el=document.createElement(tag);
+  if(className) el.className=className;
+  if(textValue!==undefined) el.textContent=String(textValue);
+  return el;
+}
 function vcRenderKitchen() {
   const map=$('vcTableMap'),grid=$('vcKdsGrid'); if(!map||!grid)return;
   const counts={new:0,preparing:0,ready:0}; vcActiveOrders.forEach(o=>counts[o.status]=(counts[o.status]||0)+1);
   $('kdsNewCount').textContent=counts.new+' New'; $('kdsPreparingCount').textContent=counts.preparing+' Preparing'; $('kdsReadyCount').textContent=counts.ready+' Ready';
   map.replaceChildren();
   for(let n=1;n<=12;n++){
-    const o=vcActiveOrders.find(x=>x.tableNumber===n),el=document.createElement('div');
-    el.className='t-box'+(o?' occupied':''); el.innerHTML='<strong>Table '+n+'</strong><span>'+ (o?vcEscape(o.id)+' · '+vcEscape(o.status):'Available')+'</span>'; map.append(el);
+    const o=vcActiveOrders.find(x=>x.tableNumber===n);
+    const el=vcMakeElement('div','t-box'+(o?' occupied':''));
+    el.append(vcMakeElement('strong','', 'Table '+n));
+    el.append(vcMakeElement('span','',o?o.id+' · '+o.status:'Available'));
+    map.append(el);
   }
-  if(!vcActiveOrders.length){grid.innerHTML='<div class="panel kitchen-empty">No active orders. New dine-in orders will appear here.</div>';return;}
-  grid.innerHTML=vcActiveOrders.map(o=>'<article class="kds-card status-'+vcEscape(o.status)+'"><div class="kds-top"><div><strong>'+vcEscape(o.table)+'</strong><div class="muted small-note">#'+vcEscape(o.id)+' · '+vcEscape(o.guest)+' · '+Math.max(0,Math.floor((Date.now()-o.createdAt)/60000))+' min</div></div><badge>'+vcEscape(o.status.toUpperCase())+'</badge></div><ul class="kds-items">'+o.items.map(it=>'<li><span>'+it.qty+'× '+vcEscape(it.name)+'</span><b>'+(it.lineTotal===null?'MRP':formatMoney(it.lineTotal))+'</b></li>').join('')+'</ul><p class="muted small-note">'+(o.notes?'Note: '+vcEscape(o.notes):'No special instructions')+'</p><div class="kds-actions">'+(o.status==='new'?'<button class="gold" data-vc-status="preparing" data-vc-id="'+vcEscape(o.id)+'">Start Preparing</button>':'')+(o.status==='preparing'?'<button class="gold" data-vc-status="ready" data-vc-id="'+vcEscape(o.id)+'">Mark Ready</button>':'')+'<button class="green" data-vc-complete="'+vcEscape(o.id)+'">Complete &amp; Generate Bill</button></div></article>').join('');
+  grid.replaceChildren();
+  if(!vcActiveOrders.length){
+    grid.append(vcMakeElement('div','panel kitchen-empty','No active orders. New dine-in orders will appear here.'));
+    return;
+  }
+  vcActiveOrders.forEach(o=>{
+    const status=['new','preparing','ready'].includes(o.status)?o.status:'new';
+    const card=vcMakeElement('article','kds-card status-'+status);
+    const top=vcMakeElement('div','kds-top');
+    const details=vcMakeElement('div','');
+    details.append(vcMakeElement('strong','',o.table));
+    details.append(vcMakeElement('div','muted small-note','#'+o.id+' · '+o.guest+' · '+Math.max(0,Math.floor((Date.now()-o.createdAt)/60000))+' min'));
+    top.append(details,vcMakeElement('badge','',status.toUpperCase()));
+    card.append(top);
+    const list=vcMakeElement('ul','kds-items');
+    (Array.isArray(o.items)?o.items:[]).forEach(it=>{
+      const li=vcMakeElement('li','');
+      li.append(vcMakeElement('span','',Number(it.qty||0)+'× '+it.name));
+      li.append(vcMakeElement('b','',it.lineTotal===null?'MRP':formatMoney(it.lineTotal)));
+      list.append(li);
+    });
+    card.append(list);
+    card.append(vcMakeElement('p','muted small-note',o.notes?'Note: '+o.notes:'No special instructions'));
+    const actions=vcMakeElement('div','kds-actions');
+    const addAction=(label,className,attrs)=>{
+      const button=vcMakeElement('button',className,label);
+      Object.entries(attrs).forEach(([key,value])=>button.dataset[key]=String(value));
+      actions.append(button);
+    };
+    if(status==='new') addAction('Start Preparing','gold',{vcStatus:'preparing',vcId:o.id});
+    if(status==='preparing') addAction('Mark Ready','gold',{vcStatus:'ready',vcId:o.id});
+    addAction('Complete & Generate Bill','green',{vcComplete:o.id});
+    card.append(actions);
+    grid.append(card);
+  });
 }
 function vcRenderCompletedBills() {
   const host=$('vcCompletedBills');if(!host)return;
+  host.replaceChildren();
   if(!vcCompletedBills.length){host.textContent='No completed bills yet.';return;}
-  host.innerHTML='<div class="vc-bill-list">'+vcCompletedBills.slice(0,30).map(b=>'<div class="billrow"><span><b>'+vcEscape(b.table)+' · '+vcEscape(b.id)+'</b><small>'+vcEscape(b.guest)+' · '+new Date(b.completedAt).toLocaleString()+'</small></span><b>'+formatMoney(b.subtotal)+'</b></div>').join('')+'</div>';
+  const list=vcMakeElement('div','vc-bill-list');
+  vcCompletedBills.slice(0,30).forEach(b=>{
+    const row=vcMakeElement('div','billrow');
+    const details=vcMakeElement('span','');
+    details.append(vcMakeElement('b','',b.table+' · '+b.id));
+    details.append(vcMakeElement('small','',b.guest+' · '+new Date(b.completedAt).toLocaleString()));
+    row.append(details,vcMakeElement('b','',formatMoney(b.subtotal)));
+    list.append(row);
+  });
+  host.append(list);
 }
 function vcQrImageUrl(text) {
   // QR Server returns standards-compliant QR image for the exact table URL.
