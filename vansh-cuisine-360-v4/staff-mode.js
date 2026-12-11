@@ -11,29 +11,7 @@
     const digest = await crypto.subtle.digest('SHA-256', bytes);
     return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
   };
-  const style = document.createElement('style');
-  style.textContent = `
-    #vcStaffPanel{position:fixed;right:14px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:80;width:min(330px,calc(100vw - 28px));padding:16px;border:1px solid var(--line-strong);border-radius:18px;background:var(--surface-elevated);box-shadow:0 18px 55px #0009;color:var(--ivory)}
-    #vcStaffPanel[hidden],#vcStaffGate[hidden]{display:none!important}
-    #vcStaffPanel h2{font-size:17px;margin:0 0 4px;color:var(--gold-soft)}
-    #vcStaffPanel p{font-size:12px;color:var(--muted);margin:0 0 12px}
-    .vc-staff-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-    .vc-staff-grid button,.vc-staff-lock{border:1px solid var(--line-strong);border-radius:10px;padding:11px 8px;background:var(--bg-accent);color:var(--ivory);font-weight:700}
-    .vc-staff-lock{width:100%;margin-top:9px;color:var(--gold-soft)}
-    #vcStaffGate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px;background:#000b}
-    .vc-gate-card{width:min(390px,100%);padding:22px;border:1px solid var(--line-strong);border-radius:18px;background:var(--surface-elevated);color:var(--ivory);box-shadow:0 20px 70px #000b}
-    .vc-gate-card h2{margin:0 0 6px;color:var(--gold-soft)}
-    .vc-gate-card p{font-size:13px;color:var(--muted)}
-    .vc-gate-card label{display:block;margin:12px 0 5px;font-size:13px}
-    .vc-gate-card input{width:100%;padding:12px;border:1px solid var(--line-strong);border-radius:10px;background:var(--input-bg);color:var(--ivory)}
-    .vc-gate-actions{display:flex;gap:8px;margin-top:14px}
-    .vc-gate-actions button{flex:1;padding:11px;border-radius:10px;border:1px solid var(--line-strong);font-weight:700}
-    #vcStaffEnter{background:var(--gold);color:var(--gold-ink)}
-    #vcStaffCancel{background:transparent;color:var(--ivory)}
-    #vcStaffError{min-height:18px;color:#ff9d91;font-size:12px;margin-top:8px}
-    #vcStaffPanel .vc-staff-tag{display:inline-block;font-size:10px;letter-spacing:.08em;color:var(--gold-soft);border:1px solid var(--line);border-radius:20px;padding:3px 8px;margin-bottom:8px}
-  `;
-  document.head.append(style);
+  // Staff-panel styles are loaded from the local stylesheet to comply with the page CSP.
 
   const gate = document.createElement('div');
   gate.id = 'vcStaffGate';
