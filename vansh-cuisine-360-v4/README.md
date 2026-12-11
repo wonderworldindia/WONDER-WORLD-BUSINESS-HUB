@@ -1,4 +1,4 @@
-# VANSH CUISINE 360 — V4 Production Release Candidate
+# VANSH CUISINE 360 — Unified V4 Production Build
 
 Prepared as a clean, hardened production release copy derived strictly from the `businesses/vansh-cuisine-360-v3/` baseline without modifying V3.
 
@@ -16,3 +16,11 @@ Prepared as a clean, hardened production release copy derived strictly from the 
 4. **Menu Search UX**: Automatically expands search across `'All'` categories when a query yields zero matches in a previously selected category, and resets category filter cleanly when navigating to Menu from Home.
 5. **Modal Accessibility & Complete Hindi Controls**: Added `Escape` key and backdrop click dismissal on the iOS install modal, and localized `<select>` options, `#menuStats`, and toast/status messages in Hindi mode.
 6. **Release Hygiene**: Excluded 3 unreferenced legacy SVG placeholders (`hero-pizza.svg`, `indian-thali.svg`, `restaurant-interior.svg`) and bumped the service worker cache version (`v4-prod-1`) for clean cache rollover.
+
+## Unified Business Hub Release — 11 Dec 2026
+- The Business Hub now exposes one VANSH CUISINE 360 customer entry at `businesses/vansh-cuisine-360/index.html`; that canonical URL forwards to this production app.
+- V2 and V3 folders remain intact as rollback/reference archives and are no longer presented as separate customer-facing versions.
+- V3 and V4 production menu JSON were compared: byte-for-byte equivalent, with 27 categories and 181 menu records.
+- Kitchen table map, KDS order cards and completed-bill rows now use DOM element creation and `textContent`; the four kitchen `innerHTML` assignments were removed.
+- Static verification after the update: 29 local relative references in V4 `index.html` resolve to files in the V4 directory; no missing local page assets were found.
+- Real-device Android/iOS testing, WhatsApp handoff, install flow and offline cold-start still require browser/device verification. Do not treat these as passed based only on static checks.
