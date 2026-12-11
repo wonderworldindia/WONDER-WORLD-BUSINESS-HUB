@@ -17,7 +17,7 @@ Customer-facing restaurant digital menu and WhatsApp ordering enquiry app.
 ## Open the projects
 
 - Hub landing page: `index.html`
-- VANSH CUISINE 360: `businesses/vansh-cuisine-360/index.html`
+- VANSH CUISINE 360 (single unified production entry): `businesses/vansh-cuisine-360/index.html` → routes to the consolidated V4 production app at `vansh-cuisine-360-v4/index.html`.
 - ASHA GARMENTS — Online Store & Admin POS: `businesses/asha-garments/index.html`
 - MATHURIYA RAJPUT DHABA — Digital Menu & WhatsApp Order: `businesses/mathuriya-rajput-dhaba/index.html`
 
@@ -37,9 +37,9 @@ Open **Settings → Pages**, choose **Deploy from a branch**, select branch `mai
 
 This version prepares order and party enquiry messages in WhatsApp. It does not collect online payments or guarantee an order. Restaurant confirmation is required for availability, prices, delivery charges, date and final acceptance.
 
-## Source organization
+## VANSH CUISINE 360 version consolidation
 
-The restaurant's source files are kept inside `businesses/vansh-cuisine-360/`. The repository root is reserved for the business hub landing page and repository documentation.
+The Business Hub exposes one customer-facing restaurant entry only. The consolidated V4 production app is the active runtime and contains the complete menu dataset, cart, order modes, party/function enquiries, kitchen workspace, themes, bilingual controls and PWA support. The canonical `businesses/vansh-cuisine-360/` entry forwards to that app. Earlier V2/V3 source folders remain archived for rollback and comparison; they are not separate customer-facing choices. Keep the V4 menu-data.json as the single production menu source. The uploaded ZIP was older than the current GitHub V4 app and must not overwrite it.
 
 ## Vishwa Tech Group Business Suite V6
 
