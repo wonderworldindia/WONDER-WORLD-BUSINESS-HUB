@@ -1902,6 +1902,26 @@ if (typeof module !== 'undefined' && module.exports) {
   module.exports = VC360Core;
 }
 
+// Read-only bridge for the Firebase customer submission module.
+if (typeof window !== 'undefined') {
+  window.VC360GetOrderPayload = () => {
+    const totals = computeCartTotals(cart, menuData.items);
+    return {
+      name: $('custName')?.value.trim() || '', phone: $('custPhone')?.value.trim() || '',
+      orderType: $('orderType')?.value || '', address: $('custAddress')?.value.trim() || '',
+      landmark: $('landmark')?.value.trim() || '', instructions: $('instructions')?.value.trim() || '',
+      cart: totals.lines.map(({item,qty,lineTotal})=>({id:item.id,name:item.name,qty,price:item.priceType==='MRP'?null:Number(item.price),priceType:item.priceType,lineTotal})),
+      message: lastOrder || '', status: 'new'
+    };
+  };
+  window.VC360GetPartyPayload = () => ({
+    name: $('partyName')?.value.trim() || '', phone: $('partyPhone')?.value.trim() || '',
+    type: $('partyType')?.value || '', date: $('partyDate')?.value || '',
+    guests: String($('partyGuests')?.value || ''), needs: $('partyNeeds')?.value.trim() || '',
+    message: buildPartyMessage({name:$('partyName')?.value,phone:$('partyPhone')?.value,type:$('partyType')?.value,date:$('partyDate')?.value,guests:$('partyGuests')?.value,needs:$('partyNeeds')?.value}),
+    status: 'new'
+  });
+}
 if (typeof document !== 'undefined') {
   init();
 }
