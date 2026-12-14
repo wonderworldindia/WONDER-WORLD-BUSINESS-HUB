@@ -1,0 +1,289 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A pure-vegetarian menu dish, eggless cake, chocolate gift, or birthday celebration item.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "Numeric catalog identifier."
+        },
+        "cat": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-z0-9_]+$",
+          "description": "Category identifier slug."
+        },
+        "en": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "English product name."
+        },
+        "hi": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Hindi product name."
+        },
+        "price": {
+          "type": "number",
+          "description": "Authoritative INR unit price."
+        },
+        "star": {
+          "type": "boolean",
+          "description": "Bestseller flag."
+        },
+        "desc": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 320,
+          "description": "Product description."
+        },
+        "img": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 260,
+          "pattern": "^(/assets/|/dishes/|/src/assets/|https://)",
+          "description": "Unique product image asset path."
+        },
+        "isCelebration": {
+          "type": "boolean",
+          "description": "Whether item appears in the Birthday & Celebration Store."
+        },
+        "imageStatus": {
+          "type": "string",
+          "enum": ["ai_generated", "verified_photo", "pending_ai", "uploaded"],
+          "description": "Current image generation status."
+        },
+        "imageVerified": {
+          "type": "boolean",
+          "description": "Whether an admin verified the image matches the product."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": ["id", "cat", "en", "hi", "price", "star", "desc", "img", "isCelebration", "imageStatus", "imageVerified", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer dine-in, takeaway, delivery, or celebration order record.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Unique order identifier."
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Firebase Auth UID of the customer who placed the order."
+        },
+        "table": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "description": "Table number or fulfillment mode."
+        },
+        "guest": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Guest display name."
+        },
+        "addr": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Optional delivery address."
+        },
+        "cakeNote": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Optional birthday cake message."
+        },
+        "itemCount": {
+          "type": "integer",
+          "description": "Number of distinct line items."
+        },
+        "sub": {
+          "type": "number",
+          "description": "Order subtotal in INR."
+        },
+        "gst": {
+          "type": "number",
+          "description": "5% GST amount in INR."
+        },
+        "deliv": {
+          "type": "number",
+          "description": "Delivery charge in INR."
+        },
+        "grand": {
+          "type": "number",
+          "description": "Grand total in INR."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "preparing", "ready", "completed"],
+          "description": "Order kitchen status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": ["orderId", "ownerUid", "table", "guest", "itemCount", "sub", "gst", "deliv", "grand", "status", "createdAt", "updatedAt"]
+    },
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Non-PII public display metadata for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Account creation timestamp."
+        }
+      },
+      "required": ["displayName", "createdAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document storing customer email, phone, and saved delivery address.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Verified account email."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "Saved contact phone."
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Saved delivery address."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp."
+        }
+      },
+      "required": ["email", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized administrator role mapping document.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Administrator email address."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Privileged role identifier."
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when admin access was granted."
+        }
+      },
+      "required": ["email", "role", "grantedAt"]
+    },
+    "ImageAuditRun": {
+      "title": "ImageAuditRun",
+      "description": "Audit snapshot of product image coverage and duplicate checks.",
+      "type": "object",
+      "properties": {
+        "totalProducts": {
+          "type": "integer",
+          "description": "Total products audited."
+        },
+        "verifiedCount": {
+          "type": "integer",
+          "description": "Products with verified photographs."
+        },
+        "pendingCount": {
+          "type": "integer",
+          "description": "Products awaiting AI photo generation."
+        },
+        "duplicateCount": {
+          "type": "integer",
+          "description": "Duplicate image assignments detected."
+        },
+        "brokenCount": {
+          "type": "integer",
+          "description": "Broken image references detected."
+        },
+        "createdByUid": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Admin UID who recorded the audit run."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Audit timestamp."
+        }
+      },
+      "required": ["totalProducts", "verifiedCount", "pendingCount", "duplicateCount", "brokenCount", "createdByUid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Master catalog of pure-veg dishes, cakes, chocolates, and party decor items."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders isolated by ownerUid and accessible to admins."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Non-PII user display metadata."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "PII-isolated customer contact and delivery details."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted administrator lookup collection."
+    },
+    "/imageAuditRuns/{runId}": {
+      "schema": { "$ref": "#/entities/ImageAuditRun" },
+      "description": "Admin image quality and duplicate audit records."
+    }
+  }
+}
