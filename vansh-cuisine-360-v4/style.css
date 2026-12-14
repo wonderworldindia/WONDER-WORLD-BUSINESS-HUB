@@ -1877,3 +1877,32 @@ label {
     #vcStaffCancel{background:transparent;color:var(--ivory)}
     #vcStaffError{min-height:18px;color:#ff9d91;font-size:12px;margin-top:8px}
     #vcStaffPanel .vc-staff-tag{display:inline-block;font-size:10px;letter-spacing:.08em;color:var(--gold-soft);border:1px solid var(--line);border-radius:20px;padding:3px 8px;margin-bottom:8px}
+
+
+/* V4.1 polish: accessible focus, reduced motion, clearer touch targets and responsive spacing. */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible {
+  outline: 3px solid var(--gold-soft);
+  outline-offset: 3px;
+  border-radius: max(4px, var(--radius-sm));
+}
+button, .nav-link, .mob-item, .category-chip, .dish-card button {
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: none) {
+  .gold:hover, .green:hover, .outline:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (max-width: 480px) {
+  .wrap { padding-left: 16px; padding-right: 16px; }
+  .hero-inner { padding-top: 42px; padding-bottom: 48px; }
+  .hero-title { font-size: clamp(2.45rem, 12vw, 3.35rem); }
+  .hero-actions > * { flex: 1 1 100%; }
+}
