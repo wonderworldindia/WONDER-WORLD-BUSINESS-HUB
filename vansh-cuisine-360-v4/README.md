@@ -24,3 +24,12 @@ Prepared as a clean, hardened production release copy derived strictly from the 
 - Kitchen table map, KDS order cards and completed-bill rows now use DOM element creation and `textContent`; the four kitchen `innerHTML` assignments were removed.
 - Static verification after the update: 29 local relative references in V4 `index.html` resolve to files in the V4 directory; no missing local page assets were found.
 - Real-device Android/iOS testing, WhatsApp handoff, install flow and offline cold-start still require browser/device verification. Do not treat these as passed based only on static checks.
+
+
+## V4.1 — 15 Dec 2026 (same V4 path)
+- Updated page metadata for Indian search/social previews and set the canonical URL to the existing V4 Pages route.
+- Added language/viewport metadata without changing the application entry points.
+- Improved visible keyboard focus, reduced-motion handling, and small-screen hero/button spacing.
+- Bumped the existing V4 service-worker cache key so returning visitors fetch the revised page and stylesheet.
+- Preserved the existing menu dataset, 181 dish records, prices, WhatsApp destination, cart/order flow, QR share panel, five theme choices, PWA assets and V4 folder path.
+- The browser-only Hotel Staff PIN remains a convenience panel, not secure staff authorization. Do not use it to protect customer PII, KDS or financial endpoints.
