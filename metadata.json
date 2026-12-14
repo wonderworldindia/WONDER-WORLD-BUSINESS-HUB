@@ -1,0 +1,6 @@
+{
+  "name": "Vansh Cuisine 360",
+  "description": "Enterprise Pure-Vegetarian Restaurant Ordering, Live Kitchen Display (KDS), Birthday & Party Store, and Security-Hardened Management Platform for Vansh Cuisine 360, Malpura, Agra.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

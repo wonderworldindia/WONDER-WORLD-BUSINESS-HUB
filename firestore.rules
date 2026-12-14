@@ -1,0 +1,231 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Global Primitives
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'vanshcuisine@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidProduct(data) {
+      return data.keys().hasAll([
+        'id', 'cat', 'en', 'hi', 'price', 'star', 'desc', 'img', 'isCelebration', 'imageStatus', 'imageVerified', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'id', 'cat', 'en', 'hi', 'price', 'star', 'desc', 'img', 'isCelebration', 'imageStatus', 'imageVerified', 'updatedAt'
+      ])
+      && data.id is int && data.id >= 1 && data.id <= 100000
+      && data.cat is string && data.cat.size() >= 2 && data.cat.size() <= 40 && data.cat.matches('^[a-z0-9_]+$')
+      && data.en is string && data.en.size() >= 2 && data.en.size() <= 120
+      && data.hi is string && data.hi.size() >= 1 && data.hi.size() <= 120
+      && data.price is number && data.price > 0 && data.price <= 50000
+      && data.star is bool
+      && data.desc is string && data.desc.size() >= 4 && data.desc.size() <= 320
+      && data.img is string && data.img.size() >= 5 && data.img.size() <= 260 && data.img.matches('^(/assets/|/dishes/|/src/assets/|https://).*$')
+      && data.isCelebration is bool
+      && data.imageStatus in ['ai_generated', 'verified_photo', 'pending_ai', 'uploaded']
+      && data.imageVerified is bool
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+        'orderId', 'ownerUid', 'table', 'guest', 'itemCount', 'sub', 'gst', 'deliv', 'grand', 'status', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'orderId', 'ownerUid', 'table', 'guest', 'addr', 'cakeNote', 'itemCount', 'sub', 'gst', 'deliv', 'grand', 'status', 'createdAt', 'updatedAt'
+      ])
+      && data.orderId is string && data.orderId.size() >= 4 && data.orderId.size() <= 32 && data.orderId.matches('^[a-zA-Z0-9_-]+$')
+      && data.ownerUid is string && data.ownerUid.size() >= 4 && data.ownerUid.size() <= 128 && data.ownerUid.matches('^[a-zA-Z0-9_-]+$')
+      && data.table is string && data.table.size() >= 3 && data.table.size() <= 32
+      && data.guest is string && data.guest.size() >= 1 && data.guest.size() <= 60
+      && (!('addr' in data) || (data.addr is string && data.addr.size() <= 160))
+      && (!('cakeNote' in data) || (data.cakeNote is string && data.cakeNote.size() <= 100))
+      && data.itemCount is int && data.itemCount >= 1 && data.itemCount <= 60
+      && data.sub is number && data.sub > 0 && data.sub <= 500000
+      && data.gst is number && data.gst >= 0 && data.gst <= 100000
+      && data.deliv is number && data.deliv >= 0 && data.deliv <= 1000
+      && data.grand is number && data.grand > 0 && data.grand <= 600000
+      && data.status in ['new', 'preparing', 'ready', 'completed']
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPublicProfile(data) {
+      return data.keys().hasAll(['displayName', 'createdAt'])
+      && data.keys().hasOnly(['displayName', 'createdAt'])
+      && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+      && data.createdAt is timestamp;
+    }
+
+    function isValidUserPrivateInfo(data) {
+      return data.keys().hasAll(['email', 'updatedAt'])
+      && data.keys().hasOnly(['email', 'phone', 'address', 'updatedAt'])
+      && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+      && (!('phone' in data) || (data.phone is string && data.phone.size() <= 24))
+      && (!('address' in data) || (data.address is string && data.address.size() <= 160))
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminRecord(data) {
+      return data.keys().hasAll(['email', 'role', 'grantedAt'])
+      && data.keys().hasOnly(['email', 'role', 'grantedAt'])
+      && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+      && data.role == 'admin'
+      && data.grantedAt is timestamp;
+    }
+
+    function isValidImageAuditRun(data) {
+      return data.keys().hasAll([
+        'totalProducts', 'verifiedCount', 'pendingCount', 'duplicateCount', 'brokenCount', 'createdByUid', 'createdAt'
+      ])
+      && data.keys().hasOnly([
+        'totalProducts', 'verifiedCount', 'pendingCount', 'duplicateCount', 'brokenCount', 'createdByUid', 'createdAt'
+      ])
+      && data.totalProducts is int && data.totalProducts >= 0 && data.totalProducts <= 10000
+      && data.verifiedCount is int && data.verifiedCount >= 0 && data.verifiedCount <= 10000
+      && data.pendingCount is int && data.pendingCount >= 0 && data.pendingCount <= 10000
+      && data.duplicateCount is int && data.duplicateCount >= 0 && data.duplicateCount <= 10000
+      && data.brokenCount is int && data.brokenCount >= 0 && data.brokenCount <= 10000
+      && data.createdByUid is string && data.createdByUid.size() >= 4 && data.createdByUid.size() <= 128 && data.createdByUid.matches('^[a-zA-Z0-9_-]+$')
+      && data.createdAt is timestamp;
+    }
+
+    // 4. Collection Rules
+    match /products/{productId} {
+      allow get: if isValidId(productId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(productId) && isValidProduct(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(productId)
+        && isValidProduct(incoming())
+        && incoming().id == existing().id
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'cat', 'en', 'hi', 'price', 'star', 'desc', 'img', 'isCelebration', 'imageStatus', 'imageVerified', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(productId);
+    }
+
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && (isAdmin() || (isSignedIn() && existing().ownerUid == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && existing().ownerUid == request.auth.uid);
+      allow create: if isVerifiedUser()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().ownerUid == request.auth.uid
+        && incoming().status == 'new'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().orderId == existing().orderId
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            existing().status != 'completed'
+            && existing().ownerUid == request.auth.uid
+            && incoming().status == existing().status
+            && incoming().sub == existing().sub
+            && incoming().gst == existing().gst
+            && incoming().deliv == existing().deliv
+            && incoming().grand == existing().grand
+            && incoming().diff(existing()).affectedKeys().hasOnly(['cakeNote', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(orderId);
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserPublicProfile(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserPublicProfile(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName']);
+      allow delete: if isAdmin() && isValidId(userId);
+
+      match /private/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(docId)
+          && isOwner(userId)
+          && isValidUserPrivateInfo(incoming())
+          && incoming().updatedAt == request.time;
+        allow update: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(docId)
+          && isOwner(userId)
+          && isValidUserPrivateInfo(incoming())
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'phone', 'address', 'updatedAt']);
+        allow delete: if (isOwner(userId) || isAdmin()) && isValidId(userId) && isValidId(docId);
+      }
+    }
+
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isAdmin()
+        && isValidId(userId)
+        && isValidAdminRecord(incoming())
+        && incoming().grantedAt == request.time;
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    match /imageAuditRuns/{runId} {
+      allow get: if isAdmin() && isValidId(runId);
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(runId)
+        && isValidImageAuditRun(incoming())
+        && incoming().createdByUid == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+  }
+}
