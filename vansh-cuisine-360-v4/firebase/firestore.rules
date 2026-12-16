@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function hasRole(role) { return signedIn() && request.auth.token.role == role; }
+    function isStaff() {
+      return signedIn() && request.auth.token.role in ['owner', 'manager', 'kitchen', 'waiter', 'delivery'];
+    }
+    function isManager() { return hasRole('owner') || hasRole('manager'); }
+
+    match /orders/{orderId} {
+      allow create: if signedIn()
+        && request.resource.data.customerId == request.auth.uid
+        && request.resource.data.status == 'new'
+        && request.resource.data.keys().hasAll(['customerId', 'items', 'orderType', 'status', 'createdAt'])
+        && request.resource.data.keys().hasOnly([
+          'customerId', 'customerName', 'customerPhone', 'items', 'subtotal',
+          'orderType', 'tableNumber', 'deliveryAddress', 'instructions',
+          'status', 'createdAt', 'updatedAt'
+        ]);
+      allow read: if signedIn()
+        && (resource.data.customerId == request.auth.uid || isStaff());
+      allow update: if signedIn() && isStaff()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status', 'updatedAt', 'assignedTo', 'kitchenNote', 'deliveryNote'
+        ]);
+      allow delete: if hasRole('owner');
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn() && (request.auth.uid == userId || isManager());
+      allow create: if signedIn() && request.auth.uid == userId
+        && !request.resource.data.keys().hasAny(['role', 'roles', 'isAdmin']);
+      allow update: if signedIn() && request.auth.uid == userId
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['displayName', 'phone', 'updatedAt']);
+      allow delete: if hasRole('owner');
+    }
+
+    match /restaurants/{restaurantId}/tables/{tableId} {
+      allow read: if true;
+      allow write: if isManager();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
