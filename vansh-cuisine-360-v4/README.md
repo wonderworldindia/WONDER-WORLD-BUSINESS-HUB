@@ -46,3 +46,8 @@ Prepared as a clean, hardened production release copy derived strictly from the 
 - Static source verification: new scripts/styles are included in the V4 HTML and service-worker precache. Live browser/device testing remains necessary.
 
 - Added a Firebase CLI config and starter Firestore security rules for customer-owned orders and custom-claim staff roles. These are not deployed; schema review, Firebase project setup, Authentication, custom-claim provisioning and emulator tests are required before enabling live operations.
+
+- Firebase client integration started using the existing `vansh-cuisine-360-v5` project. Online and dine-in checkout now attempt to create customer-owned Firestore documents in `orders`; guest checkout uses Firebase Anonymous Authentication.
+- Kitchen view includes staff email/password sign-in and a shared Firestore order feed for users with a trusted custom claim `role` in `owner | manager | kitchen | waiter | delivery`. Staff status updates are written to Firestore.
+- IMPORTANT: Enable Anonymous sign-in in Firebase Authentication before guest cloud ordering works. The existing Email/Password provider supports staff login. Assign custom claims only from a trusted Admin SDK environment; never from the browser.
+- The Firebase rules file is a starter policy and must be deployed to the project after review. Until deployed, Firestore may reject writes/reads under the currently active console rules. The browser PIN remains a convenience-only local control.
