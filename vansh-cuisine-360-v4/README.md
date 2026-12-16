@@ -33,3 +33,14 @@ Prepared as a clean, hardened production release copy derived strictly from the 
 - Bumped the existing V4 service-worker cache key so returning visitors fetch the revised page and stylesheet.
 - Preserved the existing menu dataset, 181 dish records, prices, WhatsApp destination, cart/order flow, QR share panel, five theme choices, PWA assets and V4 folder path.
 - The browser-only Hotel Staff PIN remains a convenience panel, not secure staff authorization. Do not use it to protect customer PII, KDS or financial endpoints.
+
+
+## V4.2 — Ordering Hub (16 Dec 2026)
+- Kept the existing V4 directory and page URL; added a customer-facing table / online ordering hub to the home view.
+- Table selector supports tables 1–12 and passes the chosen table into the existing V4 dine-in checkout flow.
+- Online ordering shortcuts reuse the existing 181-item menu, cart, checkout and WhatsApp handoff. No prices or menu records were changed.
+- Added bilingual English/Hindi labels that follow the existing language switch.
+- Added staff quick shortcuts to Kitchen Tickets and the existing Kitchen view's delivery-related tickets. The browser PIN is explicitly a convenience gate only, not secure authorization.
+- Existing kitchen tickets are device-local. Multi-device real-time sync, customer accounts, secure staff roles and online payment are not active until a Firebase/backend is configured, security rules are deployed and end-to-end tests pass.
+- The ordering hub is displayed only on the Home view, not over Menu, Cart, Party or Kitchen screens.
+- Static source verification: new scripts/styles are included in the V4 HTML and service-worker precache. Live browser/device testing remains necessary.
