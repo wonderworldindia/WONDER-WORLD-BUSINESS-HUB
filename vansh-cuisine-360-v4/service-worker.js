@@ -1,7 +1,7 @@
 'use strict';
 
 const PREFIX = 'vansh-cuisine-360-v4-';
-const CACHE = PREFIX + '2026-12-16-v4-4-firebase-foundation';
+const CACHE = PREFIX + '2026-12-16-v4-5-firebase-client';
 
 const CORE = [
   './',
@@ -10,6 +10,7 @@ const CORE = [
   './app.js',
   './staff-mode.js',
   './ordering-hub.js',
+  './firebase-ordering.js',
   './ordering-hub.css',
   './menu-data.json',
   './manifest.json',
