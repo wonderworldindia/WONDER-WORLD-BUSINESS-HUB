@@ -34,7 +34,7 @@
       e.preventDefault();
       if(!tableSelect.value) return;
       const orderType=$('#orderType'), existing=$('#tableNumber');
-      if(orderType) orderType.value='Dine-in / Table Service';
+      if(orderType) { orderType.value='Dine-in / Table Service'; orderType.dispatchEvent(new Event('change',{bubbles:true})); }
       if(existing) existing.value=tableSelect.value;
       const params=new URLSearchParams(location.search); params.set('table',tableSelect.value);
       history.replaceState({},'',location.pathname+'?'+params.toString()+location.hash);
