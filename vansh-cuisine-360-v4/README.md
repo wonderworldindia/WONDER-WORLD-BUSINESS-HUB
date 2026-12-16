@@ -44,3 +44,5 @@ Prepared as a clean, hardened production release copy derived strictly from the 
 - Existing kitchen tickets are device-local. Multi-device real-time sync, customer accounts, secure staff roles and online payment are not active until a Firebase/backend is configured, security rules are deployed and end-to-end tests pass.
 - The ordering hub is displayed only on the Home view, not over Menu, Cart, Party or Kitchen screens.
 - Static source verification: new scripts/styles are included in the V4 HTML and service-worker precache. Live browser/device testing remains necessary.
+
+- Added a Firebase CLI config and starter Firestore security rules for customer-owned orders and custom-claim staff roles. These are not deployed; schema review, Firebase project setup, Authentication, custom-claim provisioning and emulator tests are required before enabling live operations.
