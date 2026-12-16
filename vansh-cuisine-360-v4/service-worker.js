@@ -8,7 +8,7 @@ const CORE = [
   './index.html',
   './style.css',
   './app.js',
-  './staff-mode.js',
+  './staff-mode.js',\n  './ordering-hub.js',\n  './ordering-hub.css',
   './menu-data.json',
   './manifest.json',
   './icon-192.svg',
