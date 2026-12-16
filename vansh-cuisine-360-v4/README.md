@@ -51,3 +51,5 @@ Prepared as a clean, hardened production release copy derived strictly from the 
 - Kitchen view includes staff email/password sign-in and a shared Firestore order feed for users with a trusted custom claim `role` in `owner | manager | kitchen | waiter | delivery`. Staff status updates are written to Firestore.
 - IMPORTANT: Enable Anonymous sign-in in Firebase Authentication before guest cloud ordering works. The existing Email/Password provider supports staff login. Assign custom claims only from a trusted Admin SDK environment; never from the browser.
 - The Firebase rules file is a starter policy and must be deployed to the project after review. Until deployed, Firestore may reject writes/reads under the currently active console rules. The browser PIN remains a convenience-only local control.
+
+- Added customer email/password registration and sign-in to the Home ordering hub. Signed-in customer orders are linked to the Firebase Auth UID; guests use anonymous Auth when that provider is enabled.
