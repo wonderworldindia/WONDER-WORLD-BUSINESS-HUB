@@ -20,7 +20,7 @@
     <div class="vc-gate-card" role="dialog" aria-modal="true" aria-labelledby="vcStaffGateTitle">
       <span class="vc-staff-tag">HOTEL STAFF ACCESS</span>
       <h2 id="vcStaffGateTitle">Hotel Mode / होटल मोड</h2>
-      <p id="vcStaffGateHelp">Enter staff PIN to show the private hotel quick-access keys. First use: create an owner PIN on this device.</p>
+      <p id="vcStaffGateHelp">Enter a convenience PIN to show staff shortcuts. This PIN is stored only on this device and is NOT secure staff authorization.</p>
       <label for="vcStaffPin">Staff PIN (4–8 digits)</label>
       <input id="vcStaffPin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" autocomplete="off" placeholder="••••">
       <div class="vc-gate-actions"><button id="vcStaffEnter" type="button">Continue</button><button id="vcStaffCancel" type="button">Cancel</button></div>
@@ -35,10 +35,10 @@
   panel.innerHTML = `
     <span class="vc-staff-tag">HOTEL MODE ACTIVE</span>
     <h2>Hotel Staff Quick Access</h2>
-    <p>ये शॉर्टकट केवल PIN unlock करने के बाद दिखाई देते हैं।</p>
+    <p>ये डिवाइस-आधारित शॉर्टकट हैं; ग्राहक डेटा या भुगतान की सुरक्षा के लिए नहीं।</p>
     <div class="vc-staff-grid">
       <button type="button" data-staff-view="menu">🍽️ Open Menu</button>
-      <button type="button" data-staff-view="party">🎉 Party Enquiries</button>
+      <button type="button" data-staff-view="party">🎉 Party Enquiries</button>\n      <button type="button" data-staff-view="kitchen">👨‍🍳 Kitchen Tickets</button>\n      <button type="button" data-staff-view="kitchen" data-staff-delivery>🛵 Delivery Queue</button>
       <button type="button" data-staff-highlight>✨ Highlights</button>
       <button type="button" data-staff-call>📞 Call Restaurant</button>
       <button type="button" data-staff-wa>💬 WhatsApp</button>
@@ -107,6 +107,15 @@
       if (nav) nav.click();
       panel.hidden = true;
     });
+  });
+  panel.querySelector('[data-staff-delivery]').addEventListener('click', () => {
+    const nav = document.querySelector('[data-view="kitchen"]');
+    if (nav) nav.click();
+    panel.hidden = true;
+    window.setTimeout(() => {
+      const tickets = document.getElementById('vcKdsGrid');
+      if (tickets) tickets.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 180);
   });
   panel.querySelector('[data-staff-highlight]').addEventListener('click', () => {
     const home = document.querySelector('[data-view="home"]');
