@@ -1372,6 +1372,20 @@ function submitOrder(e) {
     msgs.openOrderWa
   );
   toast(msgs.orderPrepared);
+  if (window.VC360Firebase) {
+    const totals = computeCartTotals(cart, menuData.items);
+    const cloudItems = totals.lines.map(({item,qty,lineTotal})=>({id:item.id,name:item.name,qty,price:item.priceType==='MRP'?null:Number(item.price),priceType:item.priceType,lineTotal}));
+    window.VC360Firebase.saveOrder({
+      customerName: $('custName').value,
+      customerPhone: phoneVal,
+      items: cloudItems,
+      subtotal: totals.fixedTotal,
+      orderType: $('orderType').value,
+      tableNumber: $('tableNumber')?.value || '',
+      deliveryAddress: $('orderType').value==='Home Delivery' ? $('custAddress').value : '',
+      instructions: $('instructions').value
+    }).then(result=>{ if(result?.ok) toast('Cloud order saved: '+result.id); else if(result?.message) toast('Cloud save unavailable: '+result.message); });
+  }
 }
 
 function setPartyDateMinimum() {
@@ -1930,6 +1944,7 @@ function vcPlaceTableOrder() {
   const amount = totals.fixedTotal;
   const order = {id:vcMakeId(),table:'Table '+tableNo,tableNumber:Number(tableNo),guest:name,phone,notes,items,subtotal:amount,mrpUnits:totals.mrpUnits,total:amount,status:'new',createdAt:Date.now()};
   vcActiveOrders.unshift(order); vcSaveOrders();
+  if (window.VC360Firebase) window.VC360Firebase.saveOrder({customerName:name,customerPhone:phone,items,subtotal:amount,orderType:'Dine-in / Table Service',tableNumber:String(tableNo),deliveryAddress:'',instructions:notes}).then(result=>{if(result?.ok)toast('Cloud table ticket saved: '+result.id);else if(result?.message)toast('Cloud ticket not saved: '+result.message);});
   cart={}; saveJSON('vc360_cart',cart); drawCart(); renderMenu(); updateSpecialButtons();
   vcRenderKitchen(); go('kitchen'); toast('Order '+order.id+' sent to kitchen on this device.');
 }
